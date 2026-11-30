@@ -56,22 +56,14 @@ function logAdmin(PDO $pdo, string $acao, int $id): void
         [$_SESSION['admin_id'], $acao, 'Registro #' . $id]);
 }
 
-function cpfValido(string $cpf): bool
+function normalizarCpf(string $valor): ?string
 {
-    if (!preg_match('/^\d{11}$/D', $cpf) || $cpf === str_repeat($cpf[0], 11)) {
-        return false;
+    if (strlen($valor) > 64) {
+        return null;
     }
 
-    for ($posicao = 9; $posicao <= 10; $posicao++) {
-        $soma = 0;
-        for ($i = 0; $i < $posicao; $i++) {
-            $soma += (int) $cpf[$i] * ($posicao + 1 - $i);
-        }
-        if ((int) $cpf[$posicao] !== ($soma * 10 % 11) % 10) {
-            return false;
-        }
-    }
-    return true;
+    $cpf = preg_replace('/[.\p{Z}\s-]+/u', '', $valor);
+    return $cpf !== null && preg_match('/^[0-9]{11}$/D', $cpf) ? $cpf : null;
 }
 
 function caminhoImagem(string $valor): bool
@@ -90,7 +82,12 @@ function lerFormulario(array $campos): array
             $dados[$nome] = null;
             continue;
         }
-        if ($tipo !== 'password') {
+        if ($tipo === 'cpf') {
+            $valor = normalizarCpf($valor);
+            if ($valor === null) {
+                throw new InvalidArgumentException('Confira o campo ' . $rotulo . '.');
+            }
+        } elseif ($tipo !== 'password') {
             $valor = trim($valor);
         }
         if ($valor === '' && !$obrigatorio) {
@@ -108,15 +105,13 @@ function lerFormulario(array $campos): array
             'money' => preg_match('/^\d{1,8}(?:[.,]\d{1,2})?$/D', $valor),
             'password' => strlen($valor) >= 8 && strlen($valor) <= 72 && !str_contains($valor, "\0"),
             'imagem' => strlen($valor) <= $limite && caminhoImagem($valor),
-            'cpf' => preg_match('/^\d{11}$|^\d{3}\.\d{3}\.\d{3}-\d{2}$/D', $valor)
-                && cpfValido(preg_replace('/\D/', '', $valor)),
+            'cpf' => true,
             default => mb_check_encoding($valor, 'UTF-8') && mb_strlen($valor) <= $limite && strlen($valor) <= 65535,
         };
         if (!$valido) {
             throw new InvalidArgumentException('Confira o campo ' . $rotulo . '.');
         }
         $dados[$nome] = match ($tipo) {
-            'cpf' => preg_replace('/\D/', '', $valor),
             'money' => str_replace(',', '.', $valor),
             'password' => password_hash($valor, PASSWORD_DEFAULT),
             default => $valor,
@@ -215,7 +210,13 @@ function tratarErrosBanco(): void
 {
     set_exception_handler(static function (Throwable $erro): void {
         http_response_code(500);
-        error_log('NOX GYM: falha ao processar a solicitação.');
+
+        error_log(
+            $erro->getMessage() . ' em ' .
+            $erro->getFile() . ':' .
+            $erro->getLine()
+        );
+
         echo 'Não foi possível processar a solicitação.';
     });
 }

@@ -1,304 +1,119 @@
-
 <?php
-
 require_once __DIR__ . '/inicio.php';
 
-// Resumo geral do instrutor.
-$resumo = consulta(
-    $pdo,
-    "SELECT
-        COUNT(DISTINCT usuario_id) AS alunos,
-        COUNT(*) AS treinos,
-        COUNT(CASE WHEN status = 'ativo' THEN 1 END) AS ativos,
-        COUNT(CASE WHEN status = 'rascunho' THEN 1 END) AS rascunhos
-     FROM treinos
-     WHERE instrutor_id = ?",
-    [$instrutorId]
-)->fetch(PDO::FETCH_ASSOC);
+$alunosBase = 'FROM instrutor_alunos v JOIN usuarios u ON u.id = v.usuario_id
+    WHERE v.instrutor_id = ? AND v.desvinculado_em IS NULL';
+try {
+    $resumo = consulta($pdo, "SELECT COUNT(*) AS alunos,
+        COUNT(CASE WHEN u.status = 'ativo' THEN 1 END) AS ativos,
+        COUNT(CASE WHEN u.status = 'inativo' THEN 1 END) AS inativos,
+        COUNT(CASE WHEN u.status = 'bloqueado' THEN 1 END) AS bloqueados
+        $alunosBase", [$instrutorId])->fetch();
+} catch (PDOException $erro) {
+    if (($erro->errorInfo[1] ?? null) !== 1146) {
+        throw $erro;
+    }
+    error_log('NOX GYM: aplique a migração de vínculos do instrutor.');
+    http_response_code(503);
+    $titulo = 'Dashboard';
+    require __DIR__ . '/../includes/painel.php';
+    ?>
+    <section class="dashboard-panel">
+        <h1>Painel temporariamente indisponível</h1>
+        <p role="alert">A atualização do banco de dados do painel está pendente. Avise a administração para aplicar a migração de vínculos.</p>
+    </section>
+    <?php
+    require __DIR__ . '/../includes/painel_fim.php';
+    exit;
+}
+$recentes = consulta($pdo, "SELECT u.id, u.nome, u.status, v.criado_em
+    $alunosBase ORDER BY v.criado_em DESC, u.id DESC LIMIT 5", [$instrutorId])->fetchAll();
 
-// Treinos ativos.
-$ativos = consulta(
-    $pdo,
-    "SELECT
-        t.id,
-        t.nome,
-        t.data_inicio,
-        u.nome AS aluno
-     FROM treinos t
-     INNER JOIN usuarios u ON u.id = t.usuario_id
-     WHERE t.instrutor_id = ?
-       AND t.status = 'ativo'
-     ORDER BY t.data_inicio DESC, t.id DESC
-     LIMIT 5",
-    [$instrutorId]
-)->fetchAll(PDO::FETCH_ASSOC);
+$treinosBase = "FROM treinos t JOIN usuarios u ON u.id = t.usuario_id
+    JOIN instrutor_alunos v ON v.instrutor_id = t.instrutor_id AND v.usuario_id = t.usuario_id
+    WHERE t.instrutor_id = ? AND v.desvinculado_em IS NULL AND t.status = 'ativo'";
+$resumo['treinos'] = consulta($pdo, "SELECT COUNT(*) $treinosBase", [$instrutorId])->fetchColumn();
+$treinos = consulta($pdo, "SELECT t.id, t.nome, u.nome AS aluno
+    $treinosBase ORDER BY t.atualizado_em DESC, t.id DESC LIMIT 5", [$instrutorId])->fetchAll();
 
-// Treinos cadastrados recentemente.
-$recentes = consulta(
-    $pdo,
-    "SELECT
-        t.id,
-        t.nome,
-        t.status,
-        t.data_inicio,
-        u.nome AS aluno
-     FROM treinos t
-     INNER JOIN usuarios u ON u.id = t.usuario_id
-     WHERE t.instrutor_id = ?
-     ORDER BY t.id DESC
-     LIMIT 5",
-    [$instrutorId]
-)->fetchAll(PDO::FETCH_ASSOC);
-
+$indicadores = [
+    ['alunos', 'Alunos vinculados', 'alunos.php', '♙', 'green'],
+    ['ativos', 'Alunos ativos', 'alunos.php?status=ativo', '✓', 'cyan'],
+    ['inativos', 'Alunos inativos', 'alunos.php?status=inativo', '−', 'orange'],
+    ['treinos', 'Treinos ativos', 'treinos.php?status=ativo', '▤', 'purple'],
+];
 $titulo = 'Dashboard';
-$menu = 'Dashboard';
-
-// CSS adicional carregado dentro do HEAD do painel.
-$cssExtra = '../assets/css/admin/dashboard-instrutor.css';
-
 require __DIR__ . '/../includes/painel.php';
-
 ?>
-
-<section class="welcome-section">
-    <div class="welcome-content">
-        <span class="welcome-label">PAINEL DO INSTRUTOR</span>
-
-        <h1>
-            Olá, <?= escapar($instrutor['nome']) ?>!
-        </h1>
-
-        <p>
-            Aqui você acompanha seus alunos e gerencia seus treinos.
-        </p>
-
-        <div class="welcome-contact">
-            <?php if (!empty($instrutor['email'])): ?>
-                <span>✉ <?= escapar($instrutor['email']) ?></span>
-            <?php endif; ?>
-
-            <?php if (!empty($instrutor['telefone'])): ?>
-                <span>☎ <?= escapar($instrutor['telefone']) ?></span>
-            <?php endif; ?>
+<div class="instructor-dashboard">
+    <section class="welcome-section">
+        <div class="welcome-content">
+            <span class="section-overline">PAINEL DO INSTRUTOR</span>
+            <h1>Olá, <span><?= escapar($instrutor['nome']) ?></span>!</h1>
+            <div class="instructor-hero-actions">
+                <a class="form-submit-button" href="alunos.php?acao=criar">+ Novo aluno</a>
+                <a class="form-cancel-button" href="alunos.php">Gerenciar alunos</a>
+                <a class="form-cancel-button" href="treinos.php">Gerenciar treinos</a>
+            </div>
         </div>
-    </div>
-
-    <div class="welcome-icon">N</div>
-</section>
-
-<section class="stats-grid">
-
-    <article class="stat-card">
-        <div class="stat-icon">♟</div>
-
-        <div class="stat-info">
-            <span class="stat-description">Alunos relacionados</span>
-            <strong class="stat-number">
-                <?= (int) ($resumo['alunos'] ?? 0) ?>
-            </strong>
+        <div class="welcome-decoration" aria-hidden="true">
+            <div class="decoration-circle circle-one"></div>
+            <div class="decoration-circle circle-two"></div>
+            <span class="decoration-letter">N</span>
         </div>
-    </article>
+    </section>
 
-    <article class="stat-card">
-        <div class="stat-icon">▤</div>
-
-        <div class="stat-info">
-            <span class="stat-description">Treinos cadastrados</span>
-            <strong class="stat-number">
-                <?= (int) ($resumo['treinos'] ?? 0) ?>
-            </strong>
-        </div>
-    </article>
-
-    <article class="stat-card">
-        <div class="stat-icon">✓</div>
-
-        <div class="stat-info">
-            <span class="stat-description">Treinos ativos</span>
-            <strong class="stat-number">
-                <?= (int) ($resumo['ativos'] ?? 0) ?>
-            </strong>
-        </div>
-    </article>
-
-    <article class="stat-card">
-        <div class="stat-icon">◷</div>
-
-        <div class="stat-info">
-            <span class="stat-description">Treinos em rascunho</span>
-            <strong class="stat-number">
-                <?= (int) ($resumo['rascunhos'] ?? 0) ?>
-            </strong>
-        </div>
-    </article>
-
-</section>
-
-<section class="dashboard-actions">
-
-    <a href="alunos.php" class="dashboard-action">
-        <span class="action-icon">♟</span>
-
-        <div>
-            <strong>Meus alunos</strong>
-            <small>Consulte os alunos vinculados a você.</small>
-        </div>
-
-        <span class="action-arrow">→</span>
-    </a>
-
-    <a href="treinos.php" class="dashboard-action">
-        <span class="action-icon">▤</span>
-
-        <div>
-            <strong>Gerenciar treinos</strong>
-            <small>Consulte e organize seus treinos.</small>
-        </div>
-
-        <span class="action-arrow">→</span>
-    </a>
-
-    <a href="editar_treino.php" class="dashboard-action">
-        <span class="action-icon">＋</span>
-
-        <div>
-            <strong>Criar treino</strong>
-            <small>Monte um novo treino para um aluno vinculado.</small>
-        </div>
-
-        <span class="action-arrow">→</span>
-    </a>
-
-</section>
-
-<section class="dashboard-panel">
-
-    <div class="panel-heading">
-        <div>
-            <span class="panel-eyebrow">ACOMPANHAMENTO</span>
-            <h2>Treinos ativos</h2>
-            <p>Treinos atualmente disponíveis para seus alunos.</p>
-        </div>
-
-        <a href="treinos.php" class="panel-link">
-            Ver todos →
-        </a>
-    </div>
-
-    <?php if (!$ativos): ?>
-
-        <div class="empty-state">
-            <span>▤</span>
-            <strong>Nenhum treino ativo</strong>
-            <p>Quando você tiver treinos ativos, eles aparecerão aqui.</p>
-        </div>
-
-    <?php else: ?>
-
-        <div class="active-workouts">
-
-            <?php foreach ($ativos as $ativo): ?>
-
-                <a
-                    href="treino.php?id=<?= (int) $ativo['id'] ?>"
-                    class="workout-item"
-                >
-                    <div class="workout-icon">▤</div>
-
-                    <div class="workout-info">
-                        <strong><?= escapar($ativo['nome']) ?></strong>
-
-                        <span>
-                            Aluno: <?= escapar($ativo['aluno']) ?>
-                        </span>
-                    </div>
-
-                    <span class="status-badge ativo">Ativo</span>
-
-                    <span class="workout-arrow">→</span>
-                </a>
-
-            <?php endforeach; ?>
-
-        </div>
-
+    <section class="stats-grid" aria-label="Indicadores">
+        <?php foreach ($indicadores as [$chave, $rotulo, $destino, $icone, $cor]): ?>
+            <a class="stat-card" href="<?= escapar($destino) ?>">
+                <div class="stat-icon icon-<?= $cor ?>" aria-hidden="true"><?= escapar($icone) ?></div>
+                <strong class="stat-number"><?= (int) $resumo[$chave] ?></strong>
+                <span class="stat-description"><?= escapar($rotulo) ?></span>
+                <span class="stat-bottom-line <?= $cor ?>-line" aria-hidden="true"></span>
+            </a>
+        <?php endforeach; ?>
+    </section>
+    <?php if ($resumo['bloqueados']): ?>
+        <p class="instructor-dashboard-note"><a href="alunos.php?status=bloqueado"><?= (int) $resumo['bloqueados'] ?> aluno(s) com conta bloqueada →</a></p>
     <?php endif; ?>
 
-</section>
-
-<section class="dashboard-panel">
-
-    <div class="panel-heading">
-        <div>
-            <span class="panel-eyebrow">ATIVIDADE</span>
-            <h2>Treinos recentes</h2>
-            <p>Últimos treinos cadastrados por você.</p>
-        </div>
-
-        <a href="treinos.php" class="panel-link">
-            Ver todos →
-        </a>
-    </div>
-
-    <?php if (!$recentes): ?>
-
-        <div class="empty-state">
-            <span>◷</span>
-            <strong>Nenhum treino cadastrado</strong>
-            <p>Seus novos treinos aparecerão nesta seção.</p>
-        </div>
-
-    <?php else: ?>
-
-        <div class="recent-workouts">
-
-            <?php foreach ($recentes as $recente): ?>
-
-                <?php
-                $statusTexto = [
-                    'ativo' => 'Ativo',
-                    'rascunho' => 'Rascunho',
-                    'concluido' => 'Concluído',
-                    'arquivado' => 'Arquivado'
-                ];
-
-                $statusClasse = [
-                    'ativo' => 'ativo',
-                    'rascunho' => 'rascunho',
-                    'concluido' => 'concluido',
-                    'arquivado' => 'arquivado'
-                ];
-
-                $status = $recente['status'];
-                ?>
-
-                <a
-                    href="treino.php?id=<?= (int) $recente['id'] ?>"
-                    class="recent-item"
-                >
-                    <div class="recent-main">
-                        <strong><?= escapar($recente['nome']) ?></strong>
-
-                        <span>
-                            <?= escapar($recente['aluno']) ?>
-                        </span>
-                    </div>
-
-                    <span class="recent-date">
-                        <?= date('d/m/Y', strtotime($recente['data_inicio'])) ?>
+    <div class="dashboard-grid">
+        <section class="dashboard-panel">
+            <div class="panel-heading">
+                <h2>Alunos vinculados recentemente</h2>
+                <a class="instructor-panel-link" href="alunos.php" aria-label="Ver todos os alunos">Ver todos →</a>
+            </div>
+            <?php if (!$recentes): ?>
+                <div class="instructor-empty">
+                    <strong>Nenhum aluno vinculado</strong>
+                    <a class="form-submit-button" href="alunos.php?acao=criar">Cadastrar aluno</a>
+                </div>
+            <?php endif; ?>
+            <?php foreach ($recentes as $aluno): ?>
+                <a class="quick-action" href="aluno.php?id=<?= (int) $aluno['id'] ?>">
+                    <span class="quick-icon green-bg" aria-hidden="true">♙</span>
+                    <span class="quick-info">
+                        <strong><?= escapar($aluno['nome']) ?></strong>
+                        <small><?= escapar(ucfirst($aluno['status'])) ?> · <?= date('d/m/Y', strtotime($aluno['criado_em'])) ?></small>
                     </span>
-
-                    <span class="status-badge <?= escapar($statusClasse[$status] ?? 'rascunho') ?>">
-                        <?= escapar($statusTexto[$status] ?? $status) ?>
-                    </span>
+                    <span class="quick-arrow" aria-hidden="true">→</span>
                 </a>
-
             <?php endforeach; ?>
-
-        </div>
-
-    <?php endif; ?>
-
-</section>
-
+        </section>
+        <section class="dashboard-panel">
+            <div class="panel-heading">
+                <h2>Treinos ativos</h2>
+                <a class="instructor-panel-link" href="treinos.php?status=ativo" aria-label="Ver todos os treinos ativos">Ver todos →</a>
+            </div>
+            <?php if (!$treinos): ?><p class="instructor-empty">Nenhum treino ativo.</p><?php endif; ?>
+            <?php foreach ($treinos as $treino): ?>
+                <a class="quick-action" href="treino.php?id=<?= (int) $treino['id'] ?>">
+                    <span class="quick-icon purple-bg" aria-hidden="true">▤</span>
+                    <span class="quick-info"><strong><?= escapar($treino['nome']) ?></strong><small><?= escapar($treino['aluno']) ?></small></span>
+                    <span class="quick-arrow" aria-hidden="true">→</span>
+                </a>
+            <?php endforeach; ?>
+        </section>
+    </div>
+</div>
 <?php require __DIR__ . '/../includes/painel_fim.php'; ?>

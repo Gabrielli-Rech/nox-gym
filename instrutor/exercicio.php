@@ -3,6 +3,7 @@ require_once __DIR__ . '/inicio.php';
 require_once __DIR__ . '/../includes/treinos_dados.php';
 $treinoId = idConsulta('treino');
 $treino = treinoVisivel($pdo, $treinoId, $instrutorId);
+alunoDoInstrutor($pdo, $instrutorId, (int) $treino['usuario_id']);
 $id = isset($_GET['id']) ? idConsulta() : null;
 $registro = $id === null ? [] : exigirRegistro(consulta($pdo,
     'SELECT * FROM treino_exercicios WHERE id = ? AND treino_id = ?', [$id, $treinoId])->fetch());
@@ -21,6 +22,8 @@ $erro = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verificarCsrf();
     try {
+        $pdo->beginTransaction();
+        bloquearVinculo($pdo, $instrutorId, (int) $treino['usuario_id']);
         if ($id !== null && entrada($_POST, 'acao') === 'remover') {
             consulta($pdo, 'DELETE FROM treino_exercicios WHERE id = ? AND treino_id = ?', [$id, $treinoId]);
             $_SESSION['aviso_nox'] = 'Exercício removido do treino.';
@@ -30,8 +33,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             gravarRegistro($pdo, 'treino_exercicios', $dados, $id);
             $_SESSION['aviso_nox'] = 'Exercício salvo no treino.';
         }
+        $pdo->commit();
         redirecionar($voltar);
     } catch (InvalidArgumentException | PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        unset($_SESSION['aviso_nox']);
         $erro = $e instanceof InvalidArgumentException ? $e->getMessage() :
             (($e->errorInfo[1] ?? null) === 1062 ? 'Já existe um exercício nessa posição do treino.' : 'Não foi possível salvar o exercício.');
         $registro = $_POST;
@@ -40,7 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $titulo = $id === null ? 'Adicionar exercício' : 'Editar exercício do treino';
 $menu = 'Treinos';
 require __DIR__ . '/../includes/painel.php';
-require __DIR__ . '/../includes/formulario_painel.php';
+?>
+<h1 class="form-page-title"><?= escapar($titulo) ?></h1>
+<?php require __DIR__ . '/../includes/formulario_painel.php';
 ?>
 <?php if ($id !== null): ?>
     <form class="form-actions" method="post">

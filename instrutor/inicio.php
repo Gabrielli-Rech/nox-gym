@@ -1,16 +1,39 @@
 <?php
-require_once __DIR__ . '/../includes/formularios.php';
-sessaoNox();
-tratarErrosBanco();
-if (empty($_SESSION['instrutor_id'])) {
-    redirecionar('login.php');
-}
-require_once __DIR__ . '/../config/conexao.php';
-$instrutor = consulta($pdo, "SELECT id, nome, email, telefone FROM instrutores WHERE id = ? AND status = 'ativo'", [$_SESSION['instrutor_id']])->fetch();
-if (!$instrutor) {
-    unset($_SESSION['instrutor_id']);
+require_once __DIR__ . '/autenticacao.php';
+
+$instrutor = instrutorAutenticado();
+if ($instrutor === null) {
     redirecionar('login.php');
 }
 $instrutorId = (int) $instrutor['id'];
+
 $areaInstrutor = true;
 $prefixo = './';
+$cssExtra = '../assets/css/instrutor-dashboard.css';
+
+function alunoDoInstrutor(PDO $pdo, int $instrutorId, int $id): array
+{
+    return exigirRegistro(consulta($pdo, 'SELECT u.id, u.nome, u.email, u.telefone,
+        u.data_nascimento, u.status, v.criado_em AS vinculado_em
+        FROM instrutor_alunos v JOIN usuarios u ON u.id = v.usuario_id
+        WHERE v.instrutor_id = ? AND v.usuario_id = ? AND v.desvinculado_em IS NULL',
+        [$instrutorId, $id])->fetch());
+}
+
+function alunoCompartilhado(PDO $pdo, int $instrutorId, int $id): bool
+{
+    return (bool) consulta($pdo, 'SELECT 1 FROM instrutor_alunos
+        WHERE usuario_id = ? AND instrutor_id <> ? AND desvinculado_em IS NULL LIMIT 1',
+        [$id, $instrutorId])->fetchColumn();
+}
+
+function bloquearVinculo(PDO $pdo, int $instrutorId, int $id): void
+{
+    if (!consulta($pdo, 'SELECT usuario_id FROM instrutor_alunos
+        WHERE instrutor_id = ? AND usuario_id = ? AND desvinculado_em IS NULL FOR UPDATE',
+        [$instrutorId, $id])->fetchColumn()) {
+        $pdo->rollBack();
+        http_response_code(404);
+        exit('Registro indisponível.');
+    }
+}

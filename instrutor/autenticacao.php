@@ -1,36 +1,31 @@
-
 <?php
-
-require_once __DIR__ . '/../config/conexao.php';
 require_once __DIR__ . '/../includes/formularios.php';
 
 sessaoNox();
+tratarErrosBanco();
+header('Cache-Control: no-store');
 
-if (!isset($_SESSION['instrutor_id'])) {
-    redirecionar('login.php');
-}
+function instrutorAutenticado(): ?array
+{
+    global $pdo;
+    if (!array_key_exists('instrutor_id', $_SESSION)) {
+        return null;
+    }
 
-$stmt = consulta(
-    $pdo,
-    "SELECT id, nome, cpf, email, telefone, status
-    FROM instrutores
-    WHERE id = ?
-    LIMIT 1",
-    [$_SESSION['instrutor_id']]
-);
+    $idSessao = $_SESSION['instrutor_id'];
+    $id = is_int($idSessao) || is_string($idSessao)
+        ? filter_var($idSessao, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]])
+        : false;
 
-$instrutor = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($id !== false && !isset($_SESSION['admin_id']) && !isset($_SESSION['usuario_id'])) {
+        require_once __DIR__ . '/../config/conexao.php';
+        $instrutor = consulta($pdo, "SELECT id, nome FROM instrutores WHERE id = ? AND status = 'ativo'", [$id])->fetch();
+        if ($instrutor) {
+            return $instrutor;
+        }
+    }
 
-if (!$instrutor || $instrutor['status'] !== 'ativo') {
-    unset(
-        $_SESSION['instrutor_id'],
-        $_SESSION['instrutor_nome'],
-        $_SESSION['instrutor_cpf']
-    );
-
+    unset($_SESSION['instrutor_id'], $_SESSION['instrutor_nome'], $_SESSION['instrutor_cpf']);
     session_regenerate_id(true);
-
-    redirecionar('login.php');
+    return null;
 }
-
-$_SESSION['instrutor_nome'] = $instrutor['nome'];

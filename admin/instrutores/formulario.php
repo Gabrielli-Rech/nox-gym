@@ -11,7 +11,7 @@ $padroes = ['status' => 'ativo'];
 $campos = [
     'nome' => ['Nome', 'text', true, 120],
     'cpf' => ['CPF', 'cpf', true, 11],
-    'email' => ['E-mail', 'email', false, 150],
+    'email' => ['E-mail', 'email', true, 150],
     'telefone' => ['Telefone', 'tel', false, 20],
     'senha' => [$editar ? 'Nova senha (opcional)' : 'Senha (mínimo de 8 caracteres)', 'password', !$editar, 72],
     'status' => ['Status', 'select', true, opcoes(['ativo', 'inativo'])],

@@ -1,7 +1,7 @@
 <?php
 
 // Selecione o ambiente: 'local' ou 'remoto'
-$ambiente = 'local';
+$ambiente = 'remoto';
 
 if ($ambiente === 'local') {
 

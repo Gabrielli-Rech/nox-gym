@@ -13,6 +13,10 @@ $area = $areaInstrutor ? 'Instrutor' : 'Administração';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php if ($areaInstrutor): ?>
+        <title><?= escapar($titulo) ?> | Nox Gym</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
+    <?php endif; ?>
 
     <link rel="stylesheet" href="<?= $prefixo ?>../assets/css/admin/admin.css">
 
@@ -24,7 +28,7 @@ $area = $areaInstrutor ? 'Instrutor' : 'Administração';
 
 </head>
 
-<body>
+<body<?= $areaInstrutor ? ' class="instructor-area"' : '' ?>>
 
 <div class="admin-layout">
 
@@ -49,7 +53,7 @@ $area = $areaInstrutor ? 'Instrutor' : 'Administração';
 
             <?php foreach ($rotas as $rota => $nomeRota): ?>
 
-                <a class="nav-item <?= basename($_SERVER['PHP_SELF']) === $rota ? 'active' : '' ?>"
+                <a class="nav-item <?= ($areaInstrutor ? $nomeRota === ($menu ?? $titulo) : basename($_SERVER['PHP_SELF']) === $rota) ? 'active' : '' ?>"
                 href="<?= $prefixo . $rota ?>">
                     <span class="nav-icon">•</span>
                     <?= escapar($nomeRota) ?>
@@ -90,8 +94,11 @@ $area = $areaInstrutor ? 'Instrutor' : 'Administração';
                     <?= escapar($area) ?>
                 </span>
 
-                <span class="breadcrumb-separator">/</span>
-
+                <?php if ($areaInstrutor): ?>
+                    <span class="breadcrumb-separator">/</span><strong><?= escapar($titulo) ?></strong>
+                <?php else: ?>
+                    <span class="breadcrumb-separator">/</span>
+                <?php endif; ?>
                 
 
             </div>

@@ -159,6 +159,17 @@ CREATE TABLE `treinos` (
   CONSTRAINT `fk_treino_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS instrutor_alunos (
+    instrutor_id INT UNSIGNED NOT NULL,
+    usuario_id INT UNSIGNED NOT NULL,
+    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    desvinculado_em DATETIME DEFAULT NULL,
+    PRIMARY KEY (instrutor_id, usuario_id),
+    KEY idx_instrutor_alunos_usuario (usuario_id, desvinculado_em),
+    CONSTRAINT fk_instrutor_alunos_instrutor FOREIGN KEY (instrutor_id) REFERENCES instrutores (id) ON UPDATE CASCADE,
+    CONSTRAINT fk_instrutor_alunos_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `treino_exercicios` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `treino_id` int unsigned NOT NULL,
@@ -181,3 +192,18 @@ CREATE TABLE `treino_exercicios` (
 INSERT INTO conteudos (chave) VALUES
     ('home_banner'), ('home_sobre'), ('home_diferenciais'),
     ('sobre_historia'), ('estrutura_apresentacao');
+
+INSERT INTO administradores (
+    nome,
+    email,
+    senha,
+    status
+) VALUES (
+    'Administrador',
+    'admin@noxgym.com',
+    '$2y$12$8IAtGw97sK6ko0tXDFfKQuCvVFaTkk8zG0nCuyXNw0LLGKyGeEr3K',
+    'ativo'
+);
+UPDATE administradores
+SET senha = '$2y$12$MjsbGQ8/HNDK3d2OUFTOleiVv8o2/GQSGPFh.he.GtnUKH6AIWoc2'
+WHERE email = 'admin@noxgym.com';
