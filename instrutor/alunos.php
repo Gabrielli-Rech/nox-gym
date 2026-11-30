@@ -3,8 +3,10 @@ require_once __DIR__ . '/inicio.php';
 
 $id = isset($_GET['id']) ? idConsulta() : null;
 $acao = entrada($_GET, 'acao');
-if (!in_array($acao, ['', 'criar', 'editar', 'desvincular'], true)
-    || (in_array($acao, ['editar', 'desvincular'], true) !== ($id !== null))) {
+if (
+    !in_array($acao, ['', 'criar', 'editar', 'desvincular'], true)
+    || (in_array($acao, ['editar', 'desvincular'], true) !== ($id !== null))
+) {
     http_response_code(404);
     exit('Operação indisponível.');
 }
@@ -42,11 +44,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $pdo->beginTransaction();
         if ($id !== null) {
-            // Serializa a edição e a desvinculação com a criação de treinos.
+            
             consulta($pdo, 'SELECT id FROM usuarios WHERE id = ? FOR UPDATE', [$id])->fetchColumn();
         }
-        if (!consulta($pdo, "SELECT id FROM instrutores WHERE id = ? AND status = 'ativo' FOR UPDATE",
-            [$instrutorId])->fetchColumn()) {
+        if (!consulta(
+            $pdo,
+            "SELECT id FROM instrutores WHERE id = ? AND status = 'ativo' FOR UPDATE",
+            [$instrutorId]
+        )->fetchColumn()) {
             $pdo->rollBack();
             unset($_SESSION['instrutor_id']);
             redirecionar('login.php');
@@ -80,8 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        $erro = $e instanceof InvalidArgumentException ? $e->getMessage() :
-            (($e->errorInfo[1] ?? null) === 1062
+        $erro = $e instanceof InvalidArgumentException ? $e->getMessage() : (($e->errorInfo[1] ?? null) === 1062
                 ? 'Não foi possível cadastrar com este e-mail. A administração pode vincular contas existentes.'
                 : 'Não foi possível concluir a operação.');
         $registro = array_intersect_key($_POST, $campos);
@@ -117,8 +121,11 @@ if ($acao === '') {
     $total = (int) consulta($pdo, 'SELECT COUNT(*)' . $base, $params)->fetchColumn();
     $porPagina = 15;
     $paginas = max(1, (int) ceil($total / $porPagina));
-    $pagina = min($paginas, filter_var(entrada($_GET, 'pagina'), FILTER_VALIDATE_INT,
-        ['options' => ['min_range' => 1]]) ?: 1);
+    $pagina = min($paginas, filter_var(
+        entrada($_GET, 'pagina'),
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    ) ?: 1);
     $offset = ($pagina - 1) * $porPagina;
     $alunos = consulta($pdo, "SELECT u.id, u.nome, u.email, u.telefone, u.status,
         EXISTS (SELECT 1 FROM instrutor_alunos outro WHERE outro.usuario_id = u.id
@@ -127,12 +134,15 @@ if ($acao === '') {
             WHERE a.usuario_id = u.id AND a.status = 'ativa' AND CURRENT_DATE BETWEEN a.data_inicio AND a.data_fim
             ORDER BY a.data_inicio DESC, a.id DESC LIMIT 1) AS plano"
         . $base . " ORDER BY u.nome, u.id LIMIT $porPagina OFFSET $offset", $params)->fetchAll();
-    $urlPagina = static fn (int $destino): string => 'alunos.php?' . http_build_query([
-        'busca' => $busca, 'status' => $status, 'pagina' => $destino,
+    $urlPagina = static fn(int $destino): string => 'alunos.php?' . http_build_query([
+        'busca' => $busca,
+        'status' => $status,
+        'pagina' => $destino,
     ]);
 }
 
 require __DIR__ . '/../includes/painel.php';
+$cssExtraPagina = '../assets/css/alunos.css';
 ?>
 <h1 class="form-page-title"><?= escapar($titulo) ?></h1>
 <?php if ($acao === 'criar' || $acao === 'editar'): ?>
@@ -164,7 +174,7 @@ require __DIR__ . '/../includes/painel.php';
             <select name="status" aria-label="Situação da conta">
                 <option value="">Todas as situações</option>
                 <?php foreach ($statusOpcoes as $valor => $rotulo): ?>
-                    <option value="<?= escapar($valor) ?>"<?= $status === $valor ? ' selected' : '' ?>><?= escapar($rotulo) ?></option>
+                    <option value="<?= escapar($valor) ?>" <?= $status === $valor ? ' selected' : '' ?>><?= escapar($rotulo) ?></option>
                 <?php endforeach; ?>
             </select>
             <button class="instructor-filter-button" type="submit">Filtrar</button>
@@ -172,31 +182,44 @@ require __DIR__ . '/../includes/painel.php';
         </form>
     </div>
     <section class="instructor-table-card">
-        <div class="instructor-table-heading"><h2>Alunos vinculados</h2><p><?= $total ?> resultado(s)</p></div>
+        <div class="instructor-table-heading">
+            <h2>Alunos vinculados</h2>
+            <p><?= $total ?> resultado(s)</p>
+        </div>
         <?php if (!$alunos): ?>
             <p class="instructor-empty">Nenhum aluno encontrado.</p>
         <?php else: ?>
             <div class="instructor-table-wrapper" tabindex="0" role="region" aria-label="Tabela de alunos">
                 <table class="instructor-table">
-                    <thead><tr><th scope="col">Aluno</th><th scope="col">Contato</th><th scope="col">Situação</th><th scope="col">Plano vigente</th><th scope="col">Ações</th></tr></thead>
-                    <tbody>
-                    <?php foreach ($alunos as $aluno): ?>
+                    <thead>
                         <tr>
-                            <th scope="row"><a class="form-cancel-button" href="aluno.php?id=<?= (int) $aluno['id'] ?>"><?= escapar($aluno['nome']) ?></a></th>
-                            <td><div class="instructor-contact"><span><?= escapar($aluno['email']) ?></span><small><?= escapar($aluno['telefone'] ?? '') ?></small></div></td>
-                            <td><span class="instructor-status <?= $aluno['status'] === 'ativo' ? 'ativo' : 'inativo' ?>"><?= escapar($statusOpcoes[$aluno['status']]) ?></span></td>
-                            <td><?= escapar($aluno['plano'] ?? 'Sem plano vigente') ?></td>
-                            <td>
-                                <div class="instructor-row-actions">
-                                    <a class="form-cancel-button" href="aluno.php?id=<?= (int) $aluno['id'] ?>">Ver</a>
-                                    <?php if (!$aluno['compartilhado']): ?>
-                                        <a class="form-cancel-button" href="alunos.php?acao=editar&amp;id=<?= (int) $aluno['id'] ?>">Editar</a>
-                                    <?php endif; ?>
-                                    <a class="form-cancel-button" href="alunos.php?acao=desvincular&amp;id=<?= (int) $aluno['id'] ?>">Desvincular</a>
-                                </div>
-                            </td>
+                            <th scope="col">Aluno</th>
+                            <th scope="col">Contato</th>
+                            <th scope="col">Situação</th>
+                            <th scope="col">Plano vigente</th>
+                            <th scope="col">Ações</th>
                         </tr>
-                    <?php endforeach; ?>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($alunos as $aluno): ?>
+                            <tr>
+                                <th scope="row"><a class="form-cancel-button" href="aluno.php?id=<?= (int) $aluno['id'] ?>"><?= escapar($aluno['nome']) ?></a></th>
+                                <td>
+                                    <div class="instructor-contact"><span><?= escapar($aluno['email']) ?></span><small><?= escapar($aluno['telefone'] ?? '') ?></small></div>
+                                </td>
+                                <td><span class="instructor-status <?= $aluno['status'] === 'ativo' ? 'ativo' : 'inativo' ?>"><?= escapar($statusOpcoes[$aluno['status']]) ?></span></td>
+                                <td><?= escapar($aluno['plano'] ?? 'Sem plano vigente') ?></td>
+                                <td>
+                                    <div class="instructor-row-actions">
+                                        <a class="form-cancel-button" href="aluno.php?id=<?= (int) $aluno['id'] ?>">Ver</a>
+                                        <?php if (!$aluno['compartilhado']): ?>
+                                            <a class="form-cancel-button" href="alunos.php?acao=editar&amp;id=<?= (int) $aluno['id'] ?>">Editar</a>
+                                        <?php endif; ?>
+                                        <a class="form-cancel-button" href="alunos.php?acao=desvincular&amp;id=<?= (int) $aluno['id'] ?>">Desvincular</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
                     </tbody>
                 </table>
             </div>

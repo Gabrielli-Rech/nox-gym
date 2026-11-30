@@ -19,4 +19,4 @@ if ($atual['status'] !== 'respondida' && $atual['status'] !== $status) {
 }
 $pdo->commit();
 $_SESSION['aviso_nox'] = 'Situação da mensagem atualizada.';
-redirecionar('viasualizar.php?id=' . $id);
+redirecionar('visualizar.php?id=' . $id);

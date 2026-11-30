@@ -10,6 +10,7 @@ $instrutorId = (int) $instrutor['id'];
 $areaInstrutor = true;
 $prefixo = './';
 $cssExtra = '../assets/css/instrutor-dashboard.css';
+$cssExtraPagina = '../assets/css/alunos.css';
 
 function alunoDoInstrutor(PDO $pdo, int $instrutorId, int $id): array
 {

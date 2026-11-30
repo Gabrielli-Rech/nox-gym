@@ -1,9 +1,3 @@
-
-/* ==========================================
-   NOX GYM - ADMIN DASHBOARD
-   Premium Dark Interface
-========================================== */
-
 :root {
     --bg: #080C13;
     --sidebar: #0C121D;
@@ -41,7 +35,6 @@ a {
     color: inherit;
 }
 
-/* LAYOUT */
 
 .admin-layout {
     min-height: 100vh;
@@ -51,8 +44,6 @@ a {
     margin-left: var(--sidebar-width);
     min-height: 100vh;
 }
-
-/* SIDEBAR */
 
 .admin-sidebar {
     position: fixed;
@@ -108,7 +99,6 @@ a {
     margin-top: 2px;
 }
 
-/* NAVIGATION */
 
 .sidebar-section-label {
     color: #657389;
@@ -243,7 +233,6 @@ a {
     color: var(--volt);
 }
 
-/* TOPBAR */
 
 .admin-topbar {
     height: 73px;
@@ -325,15 +314,12 @@ a {
     border-radius: 50%;
 }
 
-/* DASHBOARD CONTENT */
-
 .dashboard-content {
     max-width: 1600px;
     margin: 0 auto;
     padding: 36px 38px 22px;
 }
 
-/* WELCOME */
 
 .welcome-section {
     position: relative;
@@ -438,8 +424,6 @@ a {
     letter-spacing: 4px;
 }
 
-/* SECTION HEADING */
-
 .section-heading {
     display: flex;
     align-items: flex-end;
@@ -458,8 +442,6 @@ a {
     color: var(--muted);
     font-size: 10px;
 }
-
-/* STATISTICS */
 
 .stats-grid {
     display: grid;
@@ -556,7 +538,6 @@ a {
 .purple-line { background: var(--purple); }
 .orange-line { background: var(--orange); }
 
-/* LOWER PANELS */
 
 .dashboard-grid {
     display: grid;
@@ -587,8 +568,6 @@ a {
     color: var(--volt);
     font-size: 20px;
 }
-
-/* QUICK ACTIONS */
 
 .quick-actions {
     display: flex;
@@ -668,8 +647,6 @@ a {
     transform: translateX(3px);
 }
 
-/* SYSTEM PANEL */
-
 .system-highlight {
     background: linear-gradient(120deg, rgba(204, 255, 0, .09), rgba(204, 255, 0, .025));
     border: 1px solid rgba(204, 255, 0, .17);
@@ -721,8 +698,6 @@ a {
     overflow-wrap: anywhere;
 }
 
-/* FOOTER */
-
 .dashboard-footer {
     display: flex;
     justify-content: space-between;
@@ -733,7 +708,6 @@ a {
     letter-spacing: 1.3px;
 }
 
-/* RESPONSIVE */
 
 @media (max-width: 1200px) {
     .stats-grid {
@@ -838,11 +812,6 @@ a {
     }
 }
 
-
-/* ==========================================
-   ADMINISTRADORES - MANAGEMENT
-========================================== */
-
 .management-header {
     display: flex;
     align-items: center;
@@ -892,7 +861,6 @@ a {
     line-height: 1;
 }
 
-/* STATISTICS */
 
 .management-stats {
     display: grid;
@@ -956,7 +924,6 @@ a {
     font-size: 25px;
 }
 
-/* PANEL */
 
 .management-panel {
     overflow: hidden;
@@ -996,7 +963,6 @@ a {
     white-space: nowrap;
 }
 
-/* FILTERS */
 
 .management-filters {
     display: flex;
@@ -1085,7 +1051,7 @@ a {
     color: var(--white);
 }
 
-/* TABLE */
+
 
 .management-table-wrapper {
     width: 100%;
@@ -1245,8 +1211,6 @@ a {
     background: rgba(255, 92, 104, .18);
 }
 
-/* EMPTY STATE */
-
 .management-empty {
     padding: 55px 20px !important;
     text-align: center;
@@ -1296,7 +1260,6 @@ a {
     color: var(--volt);
 }
 
-/* RESPONSIVE */
 
 @media (max-width: 900px) {
     .management-stats {
@@ -1345,11 +1308,6 @@ a {
         padding: 15px;
     }
 }
-
-
-/* ==========================================
-   ADMINISTRADORES - CREATE FORM
-========================================== */
 
 .management-back-button {
     display: inline-flex;
@@ -1573,7 +1531,6 @@ a {
     font-size: 17px;
 }
 
-/* INFORMATION PANEL */
 
 .admin-form-info {
     position: relative;
@@ -1888,4 +1845,603 @@ button.logout-button {
 
 .topbar-avatar img {
     border-radius: 50%;
+}
+
+
+/* ========================================
+   PAGAMENTOS - IDENTIFICAÇÃO DE STATUS
+======================================== */
+
+.payment-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.payment-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* PAGO */
+
+.payment-status--pago {
+    color: var(--volt);
+    background: rgba(204, 255, 0, .09);
+    border-color: rgba(204, 255, 0, .18);
+}
+
+.payment-status--pago::before {
+    background: var(--volt);
+    box-shadow: 0 0 8px rgba(204, 255, 0, .55);
+}
+
+/* PENDENTE */
+
+.payment-status--pendente {
+    color: var(--orange);
+    background: rgba(255, 180, 84, .09);
+    border-color: rgba(255, 180, 84, .18);
+}
+
+.payment-status--pendente::before {
+    background: var(--orange);
+}
+
+/* ATRASADO */
+
+.payment-status--atrasado {
+    color: #FF737D;
+    background: rgba(255, 92, 104, .09);
+    border-color: rgba(255, 92, 104, .20);
+}
+
+.payment-status--atrasado::before {
+    background: #FF737D;
+    box-shadow: 0 0 8px rgba(255, 92, 104, .4);
+}
+
+/* CANCELADO */
+
+.payment-status--cancelado {
+    color: #A0AEC0;
+    background: rgba(160, 174, 192, .09);
+    border-color: rgba(160, 174, 192, .18);
+}
+
+.payment-status--cancelado::before {
+    background: #A0AEC0;
+}
+
+/* TABELA DE PAGAMENTOS */
+
+.instructor-table td {
+    vertical-align: middle;
+}
+
+.instructor-table td:nth-child(3) {
+    color: var(--volt);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.instructor-table td:nth-child(4),
+.instructor-table td:nth-child(5) {
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .payment-status {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+}
+
+
+
+.instructor-table td:nth-child(7) {
+    white-space: nowrap;
+}
+
+.payment-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.payment-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.payment-status--pago {
+    color: var(--volt);
+    background: rgba(204, 255, 0, .09);
+    border-color: rgba(204, 255, 0, .18);
+}
+
+.payment-status--pago::before {
+    background: var(--volt);
+    box-shadow: 0 0 8px rgba(204, 255, 0, .55);
+}
+
+.payment-status--pendente {
+    color: var(--orange);
+    background: rgba(255, 180, 84, .09);
+    border-color: rgba(255, 180, 84, .18);
+}
+
+.payment-status--pendente::before {
+    background: var(--orange);
+}
+
+.payment-status--atrasado {
+    color: #FF737D;
+    background: rgba(255, 92, 104, .09);
+    border-color: rgba(255, 92, 104, .20);
+}
+
+.payment-status--atrasado::before {
+    background: #FF737D;
+    box-shadow: 0 0 8px rgba(255, 92, 104, .4);
+}
+
+.payment-status--cancelado {
+    color: #A0AEC0;
+    background: rgba(160, 174, 192, .09);
+    border-color: rgba(160, 174, 192, .18);
+}
+
+.payment-status--cancelado::before {
+    background: #A0AEC0;
+}
+
+
+@media (max-width: 650px) {
+    .payment-status {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+}
+
+
+
+.management-panel {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+}
+
+.management-panel-heading h2 {
+    color: var(--white);
+}
+
+.management-panel-heading > span {
+    color: var(--volt);
+    background: rgba(204, 255, 0, .08);
+    border: 1px solid rgba(204, 255, 0, .16);
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.management-table td:first-child {
+    min-width: 210px;
+}
+
+.management-table td:first-child strong {
+    display: inline-block;
+    color: var(--white);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.management-table td:first-child small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+.management-table td:nth-child(2) {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.management-table td:nth-child(3) {
+    color: var(--volt);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.management-table td:nth-child(4) {
+    color: var(--text);
+    white-space: nowrap;
+}
+
+
+
+.payment-status--aprovada {
+    color: var(--volt);
+    background: rgba(204, 255, 0, .09);
+    border-color: rgba(204, 255, 0, .18);
+}
+
+.payment-status--aprovada::before {
+    background: var(--volt);
+    box-shadow: 0 0 8px rgba(204, 255, 0, .5);
+}
+
+.payment-status--rejeitada {
+    color: #FF737D;
+    background: rgba(255, 92, 104, .09);
+    border-color: rgba(255, 92, 104, .2);
+}
+
+.payment-status--rejeitada::before {
+    background: #FF737D;
+}
+
+.payment-status--pendente {
+    color: var(--orange);
+    background: rgba(255, 180, 84, .09);
+    border-color: rgba(255, 180, 84, .18);
+}
+
+.payment-status--pendente::before {
+    background: var(--orange);
+}
+
+
+
+.management-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.management-actions form {
+    margin: 0;
+}
+
+.management-actions button {
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.management-actions .form-save-button {
+    color: #080C13;
+    background: var(--volt);
+    border: 1px solid var(--volt);
+}
+
+.management-actions .form-save-button:hover {
+    background: #DFFF55;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(204, 255, 0, .12);
+}
+
+.management-actions .form-cancel-button {
+    color: #FF858D;
+    background: rgba(255, 92, 104, .08);
+    border: 1px solid rgba(255, 92, 104, .2);
+}
+
+.management-actions .form-cancel-button:hover {
+    color: #FFF;
+    background: rgba(255, 92, 104, .18);
+    border-color: #FF737D;
+}
+
+
+
+.management-table td:last-child > span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+
+.management-empty[role="alert"] {
+    padding: 14px 18px !important;
+    margin-bottom: 18px;
+    color: #FF858D;
+    background: rgba(255, 92, 104, .08);
+    border: 1px solid rgba(255, 92, 104, .2);
+    border-radius: 9px;
+    text-align: left;
+}
+
+
+@media (max-width: 850px) {
+    .management-table {
+        min-width: 850px;
+    }
+
+    .management-actions {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 650px) {
+    .management-panel-heading {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .management-table td {
+        padding: 13px 15px;
+    }
+
+    .management-actions button {
+        min-height: 36px;
+        padding: 0 10px;
+    }
+}
+
+.mensagem-detalhe {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.mensagem-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mensagem-cabecalho h2 {
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.mensagem-cabecalho p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.mensagem-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+.mensagem-status.status-nova {
+    color: var(--orange);
+    background: rgba(255, 180, 84, .09);
+    border-color: rgba(255, 180, 84, .2);
+}
+
+
+.mensagem-status.status-lida {
+    color: var(--cyan);
+    background: rgba(0, 229, 255, .08);
+    border-color: rgba(0, 229, 255, .2);
+}
+
+
+.mensagem-status.status-respondida {
+    color: var(--volt);
+    background: rgba(204, 255, 0, .08);
+    border-color: rgba(204, 255, 0, .2);
+}
+
+
+.mensagem-metadados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.mensagem-metadados strong {
+    color: var(--text);
+}
+
+
+.mensagem-conteudo {
+    padding: 22px;
+    background: #0C1420;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.mensagem-conteudo h3,
+.mensagem-historico h3,
+.mensagem-form-resposta h3 {
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.mensagem-conteudo p {
+    color: #C1CBD8;
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+
+.mensagem-historico {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.mensagem-vazia {
+    padding: 19px;
+    color: var(--muted);
+    background: rgba(255, 255, 255, .02);
+    border: 1px dashed #34445A;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.mensagem-resposta {
+    padding: 19px;
+    background: linear-gradient(
+        120deg,
+        rgba(204, 255, 0, .045),
+        rgba(17, 26, 40, .8)
+    );
+    border: 1px solid rgba(204, 255, 0, .15);
+    border-left: 3px solid var(--volt);
+    border-radius: 9px;
+}
+
+.resposta-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.resposta-cabecalho strong {
+    color: var(--volt);
+    font-size: 11px;
+}
+
+.resposta-cabecalho time {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.mensagem-resposta p {
+    color: #C1CBD8;
+    font-size: 11px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.mensagem-form-resposta {
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.mensagem-form-resposta form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.mensagem-form-resposta .form-field textarea {
+    min-height: 160px;
+    padding: 15px;
+    color: var(--white);
+    background: #0C1420;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    resize: vertical;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.mensagem-form-resposta .form-field textarea::placeholder {
+    color: #718096;
+}
+
+.mensagem-form-resposta .form-field textarea:focus {
+    outline: 2px solid transparent;
+    border-color: var(--volt);
+    box-shadow: 0 0 0 3px rgba(204, 255, 0, .10);
+}
+
+.mensagem-form-resposta .form-field small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+.mensagem-detalhe a:focus-visible,
+.mensagem-detalhe button:focus-visible,
+.mensagem-detalhe textarea:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .mensagem-detalhe {
+        padding: 19px;
+        gap: 20px;
+    }
+
+    .mensagem-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mensagem-cabecalho h2 {
+        font-size: 20px;
+    }
+
+    .mensagem-conteudo {
+        padding: 17px;
+    }
+
+    .mensagem-resposta {
+        padding: 15px;
+    }
+
+    .resposta-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mensagem-form-resposta .form-field textarea {
+        min-height: 140px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .mensagem-form-resposta .form-field textarea {
+        transition: none;
+    }
 }

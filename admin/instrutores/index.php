@@ -235,7 +235,7 @@ $instrutores = $consulta->fetchAll();
                 </div>
 
             </header>
-            <?php require __DIR__ . '/../../includes/menu_painel_mobile.php'; ?>
+        
 
             <section class="instructors-content">
                 <?php if (isset($_SESSION['aviso_nox'])): ?>

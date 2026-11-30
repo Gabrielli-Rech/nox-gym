@@ -202,7 +202,7 @@ $dataFormatada = date('d/m/Y');
             </div>
 
         </header>
-        <?php require __DIR__ . '/../../includes/menu_painel_mobile.php'; ?>
+        
 
         <!-- CONTENT -->
         <div class="dashboard-content">

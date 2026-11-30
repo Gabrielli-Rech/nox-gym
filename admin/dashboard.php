@@ -1,6 +1,8 @@
+
 <?php
 
 require_once __DIR__ . '/inicio.php';
+
 $prefixo = './';
 
 if (!function_exists('escapar')) {
@@ -33,8 +35,52 @@ function contarRegistros(PDO $pdo, string $tabela): int {
 $totalAlunos = contarRegistros($pdo, 'usuarios');
 $totalInstrutores = contarRegistros($pdo, 'instrutores');
 $totalAdministradores = contarRegistros($pdo, 'administradores');
-$totalMensagens = contarRegistros($pdo, 'mensagens_contato');
 $totalConteudos = contarRegistros($pdo, 'conteudos');
+
+// MENSAGENS NOVAS
+$totalMensagensNovas = 0;
+
+try {
+    $totalMensagensNovas = (int) consulta(
+        $pdo,
+        "SELECT COUNT(*) FROM mensagens_contato WHERE status = 'nova'"
+    )->fetchColumn();
+
+} catch (PDOException $e) {
+    error_log('NOX GYM: falha ao consultar mensagens novas.');
+}
+
+// RESUMO FINANCEIRO
+$resumoFinanceiro = consulta($pdo, "
+    SELECT
+        COUNT(CASE WHEN status = 'pago' THEN 1 END) AS pagamentos_recebidos,
+
+        COUNT(
+            CASE
+                WHEN status = 'pendente'
+                     AND data_vencimento >= CURRENT_DATE
+                THEN 1
+            END
+        ) AS pagamentos_pendentes,
+
+        COUNT(
+            CASE
+                WHEN status = 'atrasado'
+                     OR (
+                         status = 'pendente'
+                         AND data_vencimento < CURRENT_DATE
+                     )
+                THEN 1
+            END
+        ) AS pagamentos_atrasados,
+
+        COALESCE(
+            SUM(CASE WHEN status = 'pago' THEN valor ELSE 0 END),
+            0
+        ) AS valor_recebido
+
+    FROM pagamentos
+")->fetch() ?: [];
 
 $nomeAdmin = $_SESSION['admin_nome'] ?? 'Administrador';
 $emailAdmin = $_SESSION['admin_email'] ?? '';
@@ -101,8 +147,13 @@ $dataFormatada = $dataAtual->format('d/m/Y');
                 <span class="nav-icon">✉</span>
                 <span>Mensagens</span>
 
-                <?php if ($totalMensagens > 0): ?>
-                    <span class="nav-count"><?= $totalMensagens ?></span>
+                <?php if ($totalMensagensNovas > 0): ?>
+                    <span
+                        class="nav-count"
+                        aria-label="<?= $totalMensagensNovas ?> mensagens novas"
+                    >
+                        <?= $totalMensagensNovas > 99 ? '99+' : $totalMensagensNovas ?>
+                    </span>
                 <?php endif; ?>
             </a>
 
@@ -132,6 +183,11 @@ $dataFormatada = $dataAtual->format('d/m/Y');
             <a href="assinaturas/index.php" class="nav-item">
                 <span class="nav-icon">▤</span>
                 <span>Assinaturas</span>
+            </a>
+
+            <a href="pagamentos/index.php" class="nav-item">
+                <span class="nav-icon">R$</span>
+                <span>Pagamentos</span>
             </a>
 
             <a href="exercicios/index.php" class="nav-item">
@@ -182,10 +238,8 @@ $dataFormatada = $dataAtual->format('d/m/Y');
 
     </aside>
 
-    <!-- MAIN -->
     <main class="admin-main">
 
-        <!-- TOPBAR -->
         <header class="admin-topbar">
 
             <div class="topbar-left">
@@ -216,12 +270,9 @@ $dataFormatada = $dataAtual->format('d/m/Y');
 
         </header>
 
-        <?php require __DIR__ . '/../includes/menu_painel_mobile.php'; ?>
-
-        <!-- CONTENT -->
         <div class="dashboard-content">
 
-            <!-- WELCOME -->
+            <!-- BOAS-VINDAS -->
             <section class="welcome-section">
 
                 <div class="welcome-content">
@@ -252,7 +303,7 @@ $dataFormatada = $dataAtual->format('d/m/Y');
 
             </section>
 
-            <!-- SECTION TITLE -->
+            <!-- VISÃO GERAL -->
             <section class="section-heading">
 
                 <div>
@@ -266,7 +317,7 @@ $dataFormatada = $dataAtual->format('d/m/Y');
 
             </section>
 
-            <!-- STATS -->
+            <!-- INDICADORES DA ACADEMIA -->
             <section class="stats-grid">
 
                 <article class="stat-card">
@@ -311,15 +362,15 @@ $dataFormatada = $dataAtual->format('d/m/Y');
 
                     <div class="stat-top">
                         <div class="stat-icon icon-purple">✉</div>
-                        <span class="stat-category">COMUNICAÇÃO</span>
+                        <span class="stat-category">MENSAGENS NOVAS</span>
                     </div>
 
                     <strong class="stat-number">
-                        <?= number_format($totalMensagens, 0, ',', '.') ?>
+                        <?= number_format($totalMensagensNovas, 0, ',', '.') ?>
                     </strong>
 
                     <span class="stat-description">
-                        Mensagens recebidas
+                        Aguardando visualização
                     </span>
 
                     <div class="stat-bottom-line purple-line"></div>
@@ -347,7 +398,102 @@ $dataFormatada = $dataAtual->format('d/m/Y');
 
             </section>
 
-            <!-- LOWER CONTENT -->
+            <!-- RESUMO FINANCEIRO -->
+            <section class="section-heading">
+
+                <div>
+                    <span class="section-overline">FINANCEIRO</span>
+                    <h2>Resumo dos pagamentos</h2>
+                </div>
+
+                <a href="pagamentos/index.php" class="form-cancel-button">
+                    Gerenciar pagamentos
+                </a>
+
+            </section>
+
+            <!-- INDICADORES FINANCEIROS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon icon-green">✓</div>
+                        <span class="stat-category">RECEBIDOS</span>
+                    </div>
+
+                    <strong class="stat-number">
+                        <?= number_format((int) ($resumoFinanceiro['pagamentos_recebidos'] ?? 0), 0, ',', '.') ?>
+                    </strong>
+
+                    <span class="stat-description">
+                        Pagamentos confirmados
+                    </span>
+
+                    <div class="stat-bottom-line green-line"></div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon icon-cyan">◷</div>
+                        <span class="stat-category">PENDENTES</span>
+                    </div>
+
+                    <strong class="stat-number">
+                        <?= number_format((int) ($resumoFinanceiro['pagamentos_pendentes'] ?? 0), 0, ',', '.') ?>
+                    </strong>
+
+                    <span class="stat-description">
+                        Aguardando pagamento
+                    </span>
+
+                    <div class="stat-bottom-line cyan-line"></div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon icon-orange">!</div>
+                        <span class="stat-category">ATRASADOS</span>
+                    </div>
+
+                    <strong class="stat-number">
+                        <?= number_format((int) ($resumoFinanceiro['pagamentos_atrasados'] ?? 0), 0, ',', '.') ?>
+                    </strong>
+
+                    <span class="stat-description">
+                        Pagamentos vencidos
+                    </span>
+
+                    <div class="stat-bottom-line orange-line"></div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon icon-purple">R$</div>
+                        <span class="stat-category">VALOR RECEBIDO</span>
+                    </div>
+
+                    <strong class="stat-number">
+                        R$ <?= number_format((float) ($resumoFinanceiro['valor_recebido'] ?? 0), 2, ',', '.') ?>
+                    </strong>
+
+                    <span class="stat-description">
+                        Total confirmado no sistema
+                    </span>
+
+                    <div class="stat-bottom-line purple-line"></div>
+
+                </article>
+
+            </section>
+
+            <!-- CONTEÚDO INFERIOR -->
             <section class="dashboard-grid">
 
                 <div class="dashboard-panel quick-panel">
@@ -417,6 +563,19 @@ $dataFormatada = $dataAtual->format('d/m/Y');
 
                         </a>
 
+                        <a href="pagamentos/index.php" class="quick-action">
+
+                            <div class="quick-icon green-bg">R$</div>
+
+                            <div class="quick-info">
+                                <strong>Pagamentos</strong>
+                                <small>Consulte recebimentos e pendências</small>
+                            </div>
+
+                            <span class="quick-arrow">→</span>
+
+                        </a>
+
                     </div>
 
                 </div>
@@ -468,6 +627,7 @@ $dataFormatada = $dataAtual->format('d/m/Y');
 
             </section>
 
+            <!-- RODAPÉ -->
             <footer class="dashboard-footer">
                 <span>© <?= date('Y') ?> NOX GYM</span>
                 <span>DISCIPLINA. FORÇA. EVOLUÇÃO.</span>
