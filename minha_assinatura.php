@@ -6,9 +6,57 @@ require_once __DIR__ . '/includes/assinaturas_dados.php';
 
 $usuario = exigirLogin();
 
-$assinaturas = assinaturasAluno($pdo, (int) $usuario['id']);
-
 $titulo = 'Minha assinatura';
+
+$mensagemSolicitacao = '';
+$erroSolicitacao = '';
+
+// PROCESSAR SOLICITAÇÃO DE PAGAMENTO
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verificarCsrf();
+
+    $pagamentoId = filter_var(
+        entrada($_POST, 'pagamento_id'),
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    $formaPagamento = entrada($_POST, 'forma_pagamento');
+
+    if ($pagamentoId === false) {
+        $erroSolicitacao = 'Pagamento inválido.';
+    } elseif (!in_array($formaPagamento, ['pix', 'cartao', 'dinheiro'], true)) {
+        $erroSolicitacao = 'Selecione uma forma de pagamento válida.';
+    } else {
+        $atualizacao = $pdo->prepare("
+            UPDATE pagamentos pg
+            INNER JOIN assinaturas a
+                ON a.id = pg.assinatura_id
+            SET pg.forma_pagamento = ?
+            WHERE pg.id = ?
+                AND a.usuario_id = ?
+                AND pg.status = 'pendente'
+                AND (
+                    pg.forma_pagamento IS NULL
+                    OR pg.forma_pagamento = ''
+                )
+        ");
+
+        $atualizacao->execute([
+            $formaPagamento,
+            $pagamentoId,
+            (int) $usuario['id']
+        ]);
+
+        if ($atualizacao->rowCount() === 1) {
+            $mensagemSolicitacao = 'Solicitação enviada! Aguarde a confirmação do administrador.';
+        } else {
+            $erroSolicitacao = 'Não foi possível solicitar este pagamento. Ele pode já ter sido solicitado ou não estar disponível.';
+        }
+    }
+}
+
+$assinaturas = assinaturasAluno($pdo, (int) $usuario['id']);
 
 $assinaturaAtual = null;
 
@@ -90,6 +138,22 @@ require __DIR__ . '/includes/aluno_cabecalho.php';
         <h1>Minhas assinaturas</h1>
         <p>Acompanhe seu plano, seus benefícios e o período da sua assinatura.</p>
     </div>
+
+    <?php if ($mensagemSolicitacao): ?>
+        <div class="pagamento-sem-pendencia">
+            <span>✓</span>
+            <div>
+                <strong>Solicitação enviada!</strong>
+                <p><?= escapar($mensagemSolicitacao) ?></p>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($erroSolicitacao): ?>
+        <div class="pagamento-proximo pagamento-atrasado" role="alert">
+            <strong><?= escapar($erroSolicitacao) ?></strong>
+        </div>
+    <?php endif; ?>
 
     <!-- ACESSO ÀS MODALIDADES EXTRAS -->
     <a href="modalidades.php" class="assinaturas-modalidades-card">
@@ -313,6 +377,59 @@ require __DIR__ . '/includes/aluno_cabecalho.php';
                                     </small>
 
                                 </div>
+
+                                <?php if ($pagamento['status'] === 'pendente'): ?>
+
+                                    <?php if (empty($pagamento['forma_pagamento'])): ?>
+
+                                        <form method="post" class="pagamento-solicitacao-form">
+
+                                            <?php campoCsrf(); ?>
+
+                                            <input
+                                                type="hidden"
+                                                name="pagamento_id"
+                                                value="<?= (int) $pagamento['id'] ?>"
+                                            >
+
+                                            <label for="forma-pagamento-<?= (int) $pagamento['id'] ?>">
+                                                Escolha como deseja pagar:
+                                            </label>
+
+                                            <select
+                                                id="forma-pagamento-<?= (int) $pagamento['id'] ?>"
+                                                name="forma_pagamento"
+                                                required
+                                            >
+                                                <option value="">Selecione</option>
+                                                <option value="pix">Pix</option>
+                                                <option value="cartao">Cartão</option>
+                                                <option value="dinheiro">Dinheiro</option>
+                                            </select>
+
+                                            <button type="submit">
+                                                Solicitar pagamento
+                                            </button>
+
+                                        </form>
+
+                                    <?php else: ?>
+
+                                        <div class="pagamento-sem-pendencia">
+                                            <span>✓</span>
+                                            <div>
+                                                <strong>Aguardando confirmação</strong>
+                                                <p>
+                                                    Sua solicitação por
+                                                    <?= escapar($rotulosForma[$pagamento['forma_pagamento']] ?? $pagamento['forma_pagamento']) ?>
+                                                    foi enviada ao administrador.
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                    <?php endif; ?>
+
+                                <?php endif; ?>
 
                             </article>
 

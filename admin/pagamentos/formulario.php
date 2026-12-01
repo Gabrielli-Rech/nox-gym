@@ -99,7 +99,6 @@ $complementar = static function (
         $dados['confirmado_por'] = $_SESSION['admin_id'];
     } else {
         $dados['data_pagamento'] = null;
-        $dados['forma_pagamento'] = null;
         $dados['confirmado_por'] = null;
     }
 

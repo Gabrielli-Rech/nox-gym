@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/formularios.php';
 
@@ -37,7 +36,7 @@ $navItems = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css'); ?>">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
@@ -61,24 +60,21 @@ $navItems = [
                 type="button"
                 aria-label="Abrir menu"
                 aria-expanded="false"
-                aria-controls="main-navigation"
-            >
+                aria-controls="main-navigation">
                 <span aria-hidden="true">☰</span>
             </button>
 
             <nav
                 class="main-nav"
                 id="main-navigation"
-                aria-label="Navegação principal"
-            >
+                aria-label="Navegação principal">
 
                 <?php foreach ($navItems as $href => $label): ?>
 
                     <a
                         href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"
                         class="<?= $currentPage === $href ? 'active' : '' ?>"
-                        <?= $currentPage === $href ? 'aria-current="page"' : '' ?>
-                    >
+                        <?= $currentPage === $href ? 'aria-current="page"' : '' ?>>
                         <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>
                     </a>
 

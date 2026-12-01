@@ -10,7 +10,7 @@ require_once __DIR__ . '/includes/header.php'; ?>
 </section>
 <section class="section">
     <div class="container grid">
-        <article class="card product-card"><?php imagemPublica('assets/img/whey.png', 'Suplemento whey protein'); ?>
+        <article class="card product-card"><?php imagemPublica('assets/img/whey.jpg', 'Suplemento whey protein'); ?>
             <div class="card-body"><span class="card-tag">Nutrição</span>
                 <h3>Whey Protein</h3>
                 <p>Suplemento proteico — imagem ilustrativa.</p>

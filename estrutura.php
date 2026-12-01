@@ -11,19 +11,19 @@ require_once __DIR__ . '/includes/header.php'; ?>
 </section>
 <section class="section">
     <div class="container grid">
-        <article class="card"><img src="<?= imagemConteudo('estrutura_apresentacao', 'assets/img/academia.jpg') ?>" alt="Área de musculação">
+        <article class="card"><?php imagemPublica('assets/img/academia.jpg', 'Área de Musculação'); ?>
             <div class="card-body">
                 <h3>Área de musculação</h3>
                 <p>Espaço para exercícios de força e desenvolvimento muscular.</p>
             </div>
         </article>
-        <article class="card"><?php imagemPublica('assets/img/Cardio.jpg', 'Área de cardio', 'assets/img/academ.jpg'); ?>
+        <article class="card"><?php imagemPublica('assets/img/card.jpg', 'Área de cardio'); ?>
             <div class="card-body">
                 <h3>Área de cardio</h3>
                 <p>Equipamentos para condicionamento e resistência.</p>
             </div>
         </article>
-        <article class="card"><?php imagemPublica('assets/img/vestiario.jpg', 'Vestiário', 'assets/img/academ.jpg'); ?>
+        <article class="card"><?php imagemPublica('assets/img/vestiario.jpg', 'Vestiário'); ?>
             <div class="card-body">
                 <h3>Vestiários</h3>
                 <p>Praticidade e conforto para antes e depois do treino.</p>
