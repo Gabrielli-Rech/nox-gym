@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 30/11/2026 às 22:20
+-- Tempo de geração: 01/12/2026 às 22:05
 -- Versão do servidor: 10.11.16-MariaDB
 -- Versão do PHP: 8.5.12
 
@@ -44,10 +44,11 @@ CREATE TABLE `administradores` (
 --
 
 INSERT INTO `administradores` (`id`, `nome`, `email`, `senha`, `foto`, `status`, `ultimo_acesso`, `criado_em`, `atualizado_em`) VALUES
-(1, 'Admin Original', 'admin@noxgym.com', '$2y$12$8lC0CBh19V/N4p3ag8rXeucfkpFBbOXxsLY3jH5l7m/2S7kY6g9Pu', NULL, 'ativo', NULL, '2026-11-23 17:01:23', '2026-11-23 18:02:02'),
+(1, 'Admin Original', 'admin@noxgym.com', '$2y$12$8lC0CBh19V/N4p3ag8rXeucfkpFBbOXxsLY3jH5l7m/2S7kY6g9Pu', 'assets/img/nox-5f005395efd846391af29b5df1065d59.jpg', 'ativo', NULL, '2026-11-23 17:01:23', '2026-12-01 16:10:11'),
 (3, 'Gabrielli Rech dos Reis', 'gabi@noxgym.com', '$2y$12$L.nahMmBwK2SBxBHn/XCMu4.J1.1Y2Yitm8g3MCLR2Wj.SOjgBHRq', NULL, 'ativo', NULL, '2026-11-23 18:06:59', '2026-11-23 18:06:59'),
-(4, 'Gabrielli Rech dos Reis', 'gabriellirech78@gmail.com', '$2y$12$HnkQLrcvHeAveLyz4ImaMuBQp42yVB8xT1zqC0.VWvGTn1uOGzEGS', NULL, 'inativo', NULL, '2026-11-26 14:14:27', '2026-11-27 18:06:09'),
-(5, 'Matheus Henrique', 'matheusemicem@gmail.com', '$2y$12$h3lrcWcFPD65IDj1FJWc6O3eHTHVXIW.rTNgGh2jM4H66FZwycB6e', NULL, 'ativo', NULL, '2026-11-27 19:10:22', '2026-11-27 19:10:22');
+(4, 'Gabrielli Rech dos Reis', 'gabriellirech78@gmail.com', '$2y$12$HnkQLrcvHeAveLyz4ImaMuBQp42yVB8xT1zqC0.VWvGTn1uOGzEGS', NULL, 'inativo', NULL, '2026-11-26 14:14:27', '2026-12-01 16:07:39'),
+(5, 'Matheus Henrique', 'matheusemicem@gmail.com', '$2y$12$h3lrcWcFPD65IDj1FJWc6O3eHTHVXIW.rTNgGh2jM4H66FZwycB6e', NULL, 'ativo', NULL, '2026-11-27 19:10:22', '2026-11-27 19:10:22'),
+(6, 'Gabrielli Rech', 'gab@gmail.com', '$2y$12$ldM7VakA8dtlL4/2DIwjv.Txbu7e4ZFBBDw3FXijIXvxuGEJHZlxS', 'assets/img/nox-b9056e629ce8f8b1eae6788a52bec3bb.jpg', 'ativo', NULL, '2026-12-01 16:02:52', '2026-12-01 16:02:52');
 
 -- --------------------------------------------------------
 
@@ -103,7 +104,9 @@ INSERT INTO `assinaturas_extras` (`id`, `usuario_id`, `modalidade_id`, `aprovado
 (1, 3, 2, 1, 79.90, '2026-11-30 15:59:33', '2026-11-30 16:15:43', 'aprovada'),
 (2, 3, 1, 1, 89.90, '2026-11-30 16:18:41', '2026-11-30 16:19:10', 'aprovada'),
 (3, 3, 3, 1, 99.90, '2026-11-30 16:18:43', '2026-11-30 16:19:08', 'aprovada'),
-(4, 3, 4, NULL, 59.90, '2026-11-30 16:20:35', NULL, 'pendente');
+(4, 3, 4, NULL, 59.90, '2026-11-30 16:20:35', NULL, 'rejeitada'),
+(5, 3, 7, 1, 69.90, '2026-11-30 20:34:14', '2026-11-30 20:43:56', 'aprovada'),
+(6, 3, 4, 1, 59.90, '2026-12-01 13:01:25', '2026-12-01 13:01:54', 'aprovada');
 
 -- --------------------------------------------------------
 
@@ -127,10 +130,10 @@ CREATE TABLE `conteudos` (
 --
 
 INSERT INTO `conteudos` (`id`, `chave`, `titulo`, `subtitulo`, `texto`, `imagem`, `criado_em`, `atualizado_em`) VALUES
-(1, 'home_banner', 'NOX GYM', 'TRAIN BEYOND LIMITS', 'Disciplina, força e evolução. Supere seus limites.', NULL, '2026-11-23 14:13:48', '2026-11-23 14:13:48'),
+(1, 'home_banner', 'NOX GYM', 'SUPERE SEUS LIMITES', 'Disciplina, força e evolução. Supere seus limites.', NULL, '2026-11-23 14:13:48', '2026-12-01 16:23:03'),
 (2, 'home_sobre', 'Mais que uma academia', 'Sua evolução começa aqui', 'Conteúdo institucional da Nox Gym. Edite este texto pelo painel administrativo.', NULL, '2026-11-23 14:13:48', '2026-11-23 14:13:48'),
 (3, 'home_diferenciais', 'Por que treinar na Nox Gym?', 'Estrutura para sua melhor performance', 'Apresente aqui os principais diferenciais da academia.', NULL, '2026-11-23 14:13:48', '2026-11-23 14:13:48'),
-(4, 'sobre_historia', 'Nossa história', 'Conheça a Nox Gym', 'Adicione aqui a história e os valores da academia.', NULL, '2026-11-23 14:13:48', '2026-11-23 14:13:48'),
+(4, 'sobre_historia', 'Uma história construída pela evolução', 'Nossa essência, seu próximo nível', 'A Nox Gym nasceu com o propósito de transformar a experiência de treinamento em uma jornada de disciplina, saúde e superação. Acreditamos que cada pessoa possui objetivos únicos e merece um ambiente preparado para alcançá-los.\r\n\r\nNossa estrutura reúne diferentes modalidades, equipamentos e profissionais comprometidos em incentivar hábitos saudáveis, respeitando os limites e valorizando cada conquista.', NULL, '2026-11-23 14:13:48', '2026-12-01 16:23:29'),
 (5, 'estrutura_apresentacao', 'Nossa estrutura', 'Um ambiente preparado para sua evolução', 'Apresente aqui os ambientes e equipamentos da academia.', NULL, '2026-11-23 14:13:48', '2026-11-23 14:13:48');
 
 -- --------------------------------------------------------
@@ -183,7 +186,7 @@ CREATE TABLE `instrutores` (
 --
 
 INSERT INTO `instrutores` (`id`, `nome`, `cpf`, `senha`, `email`, `telefone`, `status`, `criado_por_admin`, `ultimo_acesso`, `criado_em`, `atualizado_em`) VALUES
-(1, 'Gabi Rech', '52998224725', '$2y$12$qNYtEalAujc4qj5nsjBzzuP6xK79yt3C9M9xMRsdaBu8WR4Mpg2ZW', 'bibizinharech@gmail.com', '51989525730', 'ativo', 1, '2026-11-30 14:20:37', '2026-11-26 14:51:15', '2026-11-30 14:20:37'),
+(1, 'Gabi Rech', '52998224725', '$2y$12$qNYtEalAujc4qj5nsjBzzuP6xK79yt3C9M9xMRsdaBu8WR4Mpg2ZW', 'bibizinharech@gmail.com', '51989525730', 'ativo', 1, '2026-12-01 15:13:44', '2026-11-26 14:51:15', '2026-12-01 15:13:44'),
 (2, 'Arthur', '12910772780', '$2y$12$qZuEelo5K4xlZPylwwJ6eu94AWZl7eLqZWL7eKviE6.VlAefhHH.W', 'artreis@gmail.com', '(51) 98952-5741', 'ativo', 3, NULL, '2026-11-27 18:08:46', '2026-11-27 18:08:46');
 
 -- --------------------------------------------------------
@@ -259,7 +262,35 @@ INSERT INTO `logs_admin` (`id`, `administrador_id`, `acao`, `descricao`, `criado
 (30, 1, 'modalidade_extra_aprovada', 'Registro #2', '2026-11-30 16:19:10'),
 (31, 1, 'mensagem_lida', 'Registro #3', '2026-11-30 17:35:11'),
 (32, 1, 'mensagem_lida', 'Registro #4', '2026-11-30 17:41:21'),
-(33, 1, 'mensagem_respondida', 'Registro #4', '2026-11-30 17:54:07');
+(33, 1, 'mensagem_respondida', 'Registro #4', '2026-11-30 17:54:07'),
+(34, 1, 'mensagem_lida', 'Registro #5', '2026-11-30 20:38:55'),
+(35, 1, 'mensagem_respondida', 'Registro #5', '2026-11-30 20:39:10'),
+(36, 1, 'pagamentos_editado', 'Registro #2', '2026-11-30 20:42:10'),
+(37, 1, 'modalidade_extra_rejeitada', 'Registro #4', '2026-11-30 20:43:53'),
+(38, 1, 'modalidade_extra_aprovada', 'Registro #5', '2026-11-30 20:43:56'),
+(39, 1, 'modalidade_extra_aprovada', 'Registro #6', '2026-12-01 13:01:54'),
+(40, 1, 'administrador_desativado', 'Registro #4', '2026-12-01 16:01:38'),
+(41, 1, 'administrador_desativado', 'Registro #4', '2026-12-01 16:01:47'),
+(42, 1, 'administrador_criado', 'Registro #6', '2026-12-01 16:02:52'),
+(43, 1, 'administrador_editado', 'Registro #4', '2026-12-01 16:06:44'),
+(44, 1, 'administrador_editado', 'Registro #4', '2026-12-01 16:07:39'),
+(45, 1, 'administrador_editado', 'Registro #1', '2026-12-01 16:07:48'),
+(46, 1, 'administrador_editado', 'Registro #1', '2026-12-01 16:10:11'),
+(47, 1, 'conteudos_editado', 'Registro #1', '2026-12-01 16:19:12'),
+(48, 1, 'conteudos_editado', 'Registro #1', '2026-12-01 16:19:40'),
+(49, 1, 'conteudos_editado', 'Registro #4', '2026-12-01 16:20:25'),
+(50, 1, 'conteudos_editado', 'Registro #4', '2026-12-01 16:20:43'),
+(51, 1, 'conteudos_editado', 'Registro #1', '2026-12-01 16:23:03'),
+(52, 1, 'conteudos_editado', 'Registro #4', '2026-12-01 16:23:29'),
+(53, 1, 'assinaturas_editado', 'Registro #3', '2026-12-01 17:39:37'),
+(54, 1, 'pagamentos_editado', 'Registro #3', '2026-12-01 17:43:02'),
+(55, 1, 'pagamentos_editado', 'Registro #3', '2026-12-01 17:43:13'),
+(56, 1, 'pagamentos_editado', 'Registro #3', '2026-12-01 17:54:39'),
+(57, 1, 'pagamentos_editado', 'Registro #3', '2026-12-01 17:57:46'),
+(58, 1, 'pagamentos_editado', 'Registro #3', '2026-12-01 17:58:14'),
+(59, 1, 'planos_editado', 'Registro #2', '2026-12-01 18:03:18'),
+(60, 1, 'assinaturas_editado', 'Registro #2', '2026-12-01 18:03:36'),
+(61, 1, 'pagamentos_editado', 'Registro #2', '2026-12-01 18:03:43');
 
 -- --------------------------------------------------------
 
@@ -286,7 +317,8 @@ INSERT INTO `mensagens_contato` (`id`, `nome`, `telefone`, `email`, `mensagem`, 
 (1, 'Gabi', '519845747531', 'gabbyrech133@gmail.com', 'Teste 01', 'respondida', '2026-11-27 18:02:26', '2026-11-27 18:02:46'),
 (2, 'matheus henrique', '51984798724', 'matheusemicem@gmail.com', 'Oi pessoas', 'respondida', '2026-11-27 19:07:50', '2026-11-30 14:19:04'),
 (3, 'Teste', '51989525732', 'rechreis49@gmail.com', 'Teste teste teste', 'lida', '2026-11-30 17:34:34', '2026-11-30 17:35:11'),
-(4, 'bah', '51984798724', 'gabbyrech133@gmail.com', 'habahbahbahb', 'respondida', '2026-11-30 17:41:14', '2026-11-30 17:54:07');
+(4, 'bah', '51984798724', 'gabbyrech133@gmail.com', 'habahbahbahb', 'respondida', '2026-11-30 17:41:14', '2026-11-30 17:54:07'),
+(5, 'matheus henrique', '519845747531', 'gabi@noxgym.com', 'bahbahbhabhahbahsfhsdd', 'respondida', '2026-11-30 20:36:54', '2026-11-30 20:39:10');
 
 -- --------------------------------------------------------
 
@@ -343,7 +375,8 @@ CREATE TABLE `pagamentos` (
 
 INSERT INTO `pagamentos` (`id`, `assinatura_id`, `valor`, `data_vencimento`, `data_pagamento`, `forma_pagamento`, `status`, `observacao`, `confirmado_por`, `criado_em`, `atualizado_em`) VALUES
 (1, 1, 50.00, '2026-11-27', '2026-11-30 19:05:45', 'cartao', 'pago', NULL, 1, '2026-11-30 14:36:26', '2026-11-30 15:05:45'),
-(2, 2, 99.90, '2026-11-30', '2026-11-30 19:05:53', 'pix', 'pago', NULL, 1, '2026-11-30 14:56:47', '2026-11-30 15:05:53');
+(2, 2, 99.90, '2026-11-30', '2026-12-01 22:03:43', 'pix', 'pago', NULL, 1, '2026-11-30 14:56:47', '2026-12-01 18:03:43'),
+(3, 3, 179.90, '2026-11-30', '2026-12-01 21:58:14', 'pix', 'pago', NULL, 1, '2026-12-01 17:39:37', '2026-12-01 17:58:14');
 
 -- --------------------------------------------------------
 
@@ -391,7 +424,8 @@ CREATE TABLE `respostas_mensagens` (
 --
 
 INSERT INTO `respostas_mensagens` (`id`, `mensagem_id`, `administrador_id`, `resposta`, `criado_em`) VALUES
-(1, 4, 1, 'teste', '2026-11-30 17:54:07');
+(1, 4, 1, 'teste', '2026-11-30 17:54:07'),
+(2, 5, 1, 'dakdjaksdjaskdjasd', '2026-11-30 20:39:10');
 
 -- --------------------------------------------------------
 
@@ -419,7 +453,8 @@ CREATE TABLE `treinos` (
 
 INSERT INTO `treinos` (`id`, `usuario_id`, `instrutor_id`, `nome`, `descricao`, `objetivo`, `data_inicio`, `data_fim`, `status`, `criado_em`, `atualizado_em`) VALUES
 (1, 1, 2, 'Base', 'Treine muito', 'Ganhar massa', '2026-11-27', '2026-12-04', 'rascunho', '2026-11-27 18:15:32', '2026-11-27 18:15:32'),
-(2, 3, 1, 'Braço', 'Treino direcionado ao ganho de musculos', 'Ganhar massa muscular', '2026-11-30', '2026-12-04', 'ativo', '2026-11-30 11:50:38', '2026-11-30 11:50:38');
+(2, 3, 1, 'Braço', 'Treino direcionado ao ganho de musculos', 'Ganhar massa muscular', '2026-11-30', '2026-12-04', 'ativo', '2026-11-30 11:50:38', '2026-11-30 11:50:38'),
+(3, 4, 1, 'Base', 'wsdfwegzwsdrf gzrfgbvz', 'Ganhar massa muscular', '2026-12-01', '2026-12-28', 'ativo', '2026-11-30 20:45:21', '2026-11-30 20:45:21');
 
 -- --------------------------------------------------------
 
@@ -621,7 +656,7 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de tabela `administradores`
 --
 ALTER TABLE `administradores`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `assinaturas`
@@ -633,7 +668,7 @@ ALTER TABLE `assinaturas`
 -- AUTO_INCREMENT de tabela `assinaturas_extras`
 --
 ALTER TABLE `assinaturas_extras`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `conteudos`
@@ -657,13 +692,13 @@ ALTER TABLE `instrutores`
 -- AUTO_INCREMENT de tabela `logs_admin`
 --
 ALTER TABLE `logs_admin`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
 
 --
 -- AUTO_INCREMENT de tabela `mensagens_contato`
 --
 ALTER TABLE `mensagens_contato`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de tabela `modalidades`
@@ -675,7 +710,7 @@ ALTER TABLE `modalidades`
 -- AUTO_INCREMENT de tabela `pagamentos`
 --
 ALTER TABLE `pagamentos`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de tabela `planos`
@@ -687,13 +722,13 @@ ALTER TABLE `planos`
 -- AUTO_INCREMENT de tabela `respostas_mensagens`
 --
 ALTER TABLE `respostas_mensagens`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de tabela `treinos`
 --
 ALTER TABLE `treinos`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de tabela `treino_exercicios`
