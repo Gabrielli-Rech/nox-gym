@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/../inicio.php';
@@ -9,6 +10,41 @@ if (!function_exists('escapar')) {
     }
 }
 
+/**
+ * Remove somente imagens geradas pelo sistema Nox Gym.
+ * Nunca remove arquivos fora de assets/img.
+ */
+function removerFotoAdministrador(?string $caminho): void
+{
+    if (!$caminho || !preg_match(
+        '~^assets/img/(nox-[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|gif|webp))$~i',
+        $caminho
+    )) {
+        return;
+    }
+
+    $raiz = realpath(__DIR__ . '/../../');
+    $diretorioImagens = realpath(__DIR__ . '/../../assets/img');
+
+    if (!$raiz || !$diretorioImagens) {
+        return;
+    }
+
+    $arquivo = realpath($raiz . DIRECTORY_SEPARATOR . str_replace(
+        '/',
+        DIRECTORY_SEPARATOR,
+        $caminho
+    ));
+
+    if (
+        $arquivo &&
+        dirname($arquivo) === $diretorioImagens &&
+        is_file($arquivo)
+    ) {
+        unlink($arquivo);
+    }
+}
+
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if (!$id || $id < 1) {
@@ -17,10 +53,10 @@ if (!$id || $id < 1) {
 }
 
 $consulta = $pdo->prepare(
-    "SELECT id, nome, email, status
-     FROM administradores
-     WHERE id = ?
-     LIMIT 1"
+    "SELECT id, nome, email, foto, status
+    FROM administradores
+    WHERE id = ?
+    LIMIT 1"
 );
 
 $consulta->execute([$id]);
@@ -39,13 +75,16 @@ $erro = '';
 $nome = $administrador['nome'];
 $email = $administrador['email'];
 $status = $administrador['status'];
+$novasImagens = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $token = $_POST['csrf_token'] ?? '';
 
-    if (!is_string($token) || !hash_equals($_SESSION['csrf_admin'], $token)) {
-
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_admin'], $token)
+    ) {
         $erro = 'Sua sessão de segurança expirou. Atualize a página e tente novamente.';
 
     } else {
@@ -55,6 +94,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $senha = entrada($_POST, 'senha');
         $confirmarSenha = entrada($_POST, 'confirmar_senha');
         $status = entrada($_POST, 'status');
+
+        $removerFoto = isset($_POST['remover_foto'])
+            && $_POST['remover_foto'] === '1';
+
+        $enviouFoto = isset($_FILES['foto_arquivo'])
+            && is_array($_FILES['foto_arquivo'])
+            && ($_FILES['foto_arquivo']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
 
         if ($nome === '' || $email === '') {
             $erro = 'Preencha o nome e o e-mail.';
@@ -71,15 +117,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!in_array($status, ['ativo', 'inativo'], true)) {
             $erro = 'Selecione um status válido.';
 
-        } elseif ($senha !== '' && (strlen($senha) < 8 || strlen($senha) > 72 || str_contains($senha, "\0"))) {
+        } elseif (
+            $senha !== '' &&
+            (
+                strlen($senha) < 8 ||
+                strlen($senha) > 72 ||
+                str_contains($senha, "\0")
+            )
+        ) {
             $erro = 'A nova senha deve possuir pelo menos 8 caracteres.';
 
         } elseif ($senha !== $confirmarSenha) {
             $erro = 'As senhas não coincidem.';
 
+        } elseif ($removerFoto && $enviouFoto) {
+            $erro = 'Escolha entre enviar uma nova foto ou remover a foto atual.';
+
         } elseif (
-            (int) $_SESSION['admin_id'] === (int) $id
-            && $status !== 'ativo'
+            (int) $_SESSION['admin_id'] === (int) $id &&
+            $status !== 'ativo'
         ) {
             $erro = 'Você não pode desativar sua própria conta.';
 
@@ -89,10 +145,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $duplicado = $pdo->prepare(
                     "SELECT id
-                     FROM administradores
-                     WHERE email = ?
-                     AND id <> ?
-                     LIMIT 1"
+                    FROM administradores
+                    WHERE email = ?
+                    AND id <> ?
+                    LIMIT 1"
                 );
 
                 $duplicado->execute([$email, $id]);
@@ -105,14 +161,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     $pdo->beginTransaction();
 
-                    // Impede que o sistema fique sem administrador ativo.
-                    if ($administrador['status'] === 'ativo' && $status === 'inativo') {
-
+                    if (
+                        $administrador['status'] === 'ativo' &&
+                        $status === 'inativo'
+                    ) {
                         $consultaAtivos = $pdo->query(
                             "SELECT COUNT(*)
-                             FROM administradores
-                             WHERE status = 'ativo'
-                             FOR UPDATE"
+                            FROM administradores
+                            WHERE status = 'ativo'
+                            FOR UPDATE"
                         );
 
                         $totalAtivos = (int) $consultaAtivos->fetchColumn();
@@ -125,24 +182,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     if ($erro === '') {
 
+                        $fotoAnterior = $administrador['foto'];
+
+                        $dadosFoto = [
+                            'foto' => $fotoAnterior
+                        ];
+
+                        if ($removerFoto) {
+                            $dadosFoto['foto'] = null;
+
+                        } else {
+                            $camposFoto = [
+                                'foto' => ['Foto de perfil', 'imagem', false, 255]
+                            ];
+
+                            $dadosFoto = receberImagens(
+                                $camposFoto,
+                                $dadosFoto,
+                                $novasImagens
+                            );
+                        }
+
                         if ($senha !== '') {
 
-                            $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+                            $senhaHash = password_hash(
+                                $senha,
+                                PASSWORD_DEFAULT
+                            );
 
                             $atualizar = $pdo->prepare(
                                 "UPDATE administradores
-                                 SET nome = ?,
-                                     email = ?,
-                                     senha = ?,
-                                     status = ?,
-                                     atualizado_em = NOW()
-                                 WHERE id = ?"
+                                SET nome = ?,
+                                    email = ?,
+                                    senha = ?,
+                                    foto = ?,
+                                    status = ?,
+                                    atualizado_em = NOW()
+                                WHERE id = ?"
                             );
 
                             $atualizar->execute([
                                 $nome,
                                 $email,
                                 $senhaHash,
+                                $dadosFoto['foto'],
                                 $status,
                                 $id
                             ]);
@@ -151,26 +234,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                             $atualizar = $pdo->prepare(
                                 "UPDATE administradores
-                                 SET nome = ?,
-                                     email = ?,
-                                     status = ?,
-                                     atualizado_em = NOW()
-                                 WHERE id = ?"
+                                SET nome = ?,
+                                    email = ?,
+                                    foto = ?,
+                                    status = ?,
+                                    atualizado_em = NOW()
+                                WHERE id = ?"
                             );
 
                             $atualizar->execute([
                                 $nome,
                                 $email,
+                                $dadosFoto['foto'],
                                 $status,
                                 $id
                             ]);
                         }
 
-                        logAdmin($pdo, 'administrador_editado', (int) $id);
+                        logAdmin(
+                            $pdo,
+                            'administrador_editado',
+                            (int) $id
+                        );
+
                         $pdo->commit();
 
-                        // Atualiza os dados da sessão se o administrador
-                        // editado for o próprio usuário conectado.
+                        // Apaga a imagem anterior somente após confirmar
+                        // a atualização no banco de dados.
+                        if ($fotoAnterior !== $dadosFoto['foto']) {
+                            removerFotoAdministrador($fotoAnterior);
+                        }
+
                         if ((int) $_SESSION['admin_id'] === (int) $id) {
                             $_SESSION['admin_nome'] = $nome;
                             $_SESSION['admin_email'] = $email;
@@ -185,11 +279,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $pdo->rollBack();
                 }
 
+                limparImagensNaoSalvas($novasImagens);
+
+            } catch (InvalidArgumentException $e) {
+
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+
+                limparImagensNaoSalvas($novasImagens);
+                $novasImagens = [];
+
+                $erro = $e->getMessage();
+
             } catch (PDOException $e) {
 
                 if ($pdo->inTransaction()) {
                     $pdo->rollBack();
                 }
+
+                limparImagensNaoSalvas($novasImagens);
+                $novasImagens = [];
 
                 error_log('NOX GYM: falha em operação administrativa.');
                 $erro = 'Não foi possível atualizar o administrador.';
@@ -197,6 +307,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$fotoValida = caminhoImagem((string) ($administrador['foto'] ?? ''));
 
 $nomeAdmin = $_SESSION['admin_nome'] ?? 'Administrador';
 $primeiroNome = explode(' ', trim($nomeAdmin))[0];
@@ -224,7 +336,6 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
 
 <div class="admin-layout">
 
-    <!-- SIDEBAR -->
     <aside class="admin-sidebar">
 
         <a href="../dashboard.php" class="admin-brand">
@@ -308,7 +419,6 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
 
     </aside>
 
-    <!-- MAIN -->
     <main class="admin-main">
 
         <header class="admin-topbar">
@@ -341,7 +451,6 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
 
         </header>
 
-        <?php require __DIR__ . '/../../includes/menu_painel_mobile.php'; ?>
 
         <div class="dashboard-content">
 
@@ -380,13 +489,17 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
                     </div>
 
                     <?php if ($erro !== ''): ?>
-                        <div class="form-error-message">
+                        <div class="form-error-message" role="alert">
                             <span>!</span>
                             <?= escapar($erro) ?>
                         </div>
                     <?php endif; ?>
 
-                    <form method="POST" class="admin-create-form">
+                    <form
+                        method="POST"
+                        enctype="multipart/form-data"
+                        class="admin-create-form"
+                    >
 
                         <input
                             type="hidden"
@@ -423,6 +536,72 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
                             >
 
                         </div>
+
+                        <div class="form-field">
+
+                            <label>Foto atual</label>
+
+                            <div class="admin-photo-preview">
+
+                                <?php if ($fotoValida): ?>
+
+                                    <img
+                                        src="../../<?= escapar($fotoValida) ?>"
+                                        alt="Foto atual de <?= escapar($administrador['nome']) ?>"
+                                        width="100"
+                                        height="100"
+                                    >
+
+                                <?php else: ?>
+
+                                    <div class="user-avatar" aria-label="Administrador sem foto">
+                                        <?= strtoupper(substr($administrador['nome'], 0, 1)) ?>
+                                    </div>
+
+                                <?php endif; ?>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="foto_arquivo">Substituir foto</label>
+
+                            <input
+                                type="file"
+                                id="foto_arquivo"
+                                name="foto_arquivo"
+                                accept="image/jpeg,image/png,image/gif,image/webp"
+                                aria-describedby="ajuda-foto"
+                            >
+
+                            <small id="ajuda-foto">
+                                Opcional. JPG, PNG, GIF ou WebP. Tamanho máximo: 2 MB.
+                                Se não selecionar outra imagem, a foto atual será mantida.
+                            </small>
+
+                        </div>
+
+                        <?php if ($fotoValida): ?>
+
+                            <div class="form-field">
+
+                                <label class="admin-remove-photo">
+
+                                    <input
+                                        type="checkbox"
+                                        name="remover_foto"
+                                        value="1"
+                                    >
+
+                                    Remover foto atual
+
+                                </label>
+
+                            </div>
+
+                        <?php endif; ?>
 
                         <div class="form-fields-grid">
 
@@ -541,7 +720,7 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
                         <span>03</span>
                         <div>
                             <strong>Acesso controlado</strong>
-                            <small>Contas inativas não podem acessar o painel.</small>
+                            <small>Contas inativas não conseguem acessar o painel.</small>
                         </div>
                     </div>
 

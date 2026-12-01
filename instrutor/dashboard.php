@@ -51,7 +51,6 @@ require __DIR__ . '/../includes/painel.php';
             <span class="section-overline">PAINEL DO INSTRUTOR</span>
             <h1>Olá, <span><?= escapar($instrutor['nome']) ?></span>!</h1>
             <div class="instructor-hero-actions">
-                <a class="form-submit-button" href="alunos.php?acao=criar">+ Novo aluno</a>
                 <a class="form-cancel-button" href="alunos.php">Gerenciar alunos</a>
                 <a class="form-cancel-button" href="treinos.php">Gerenciar treinos</a>
             </div>

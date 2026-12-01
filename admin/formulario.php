@@ -3,7 +3,6 @@ if (!isset($tabela, $campos, $editar)) {
     http_response_code(404);
     exit;
 }
-// Usado pelas páginas que definem os campos e a tabela de um cadastro.
 $id = $editar ? idConsulta() : null;
 $registro = $id === null ? ($padroes ?? []) :
     exigirRegistro(consulta($pdo, "SELECT * FROM $tabela WHERE id = ?", [$id])->fetch());
@@ -14,6 +13,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $novasImagens = [];
     try {
         $dados = receberImagens($campos, lerFormulario($campos), $novasImagens);
+
+        foreach ($campos as $campo => [, $tipo]) {
+            if ($tipo !== 'imagem') {
+                continue;
+            }
+
+            $arquivo = $_FILES[$campo . '_arquivo'] ?? null;
+
+            $semNovoArquivo = $arquivo === null
+                || ($arquivo['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE;
+
+            if (
+                $editar
+                && $semNovoArquivo
+                && entrada($_POST, $campo) === ''
+            ) {
+                unset($dados[$campo]);
+            }
+        }
         if (array_key_exists('senha', $dados) && $dados['senha'] === null) {
             unset($dados['senha']);
         }
@@ -31,8 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->rollBack();
         }
         limparImagensNaoSalvas($novasImagens);
-        $erro = $e instanceof InvalidArgumentException ? $e->getMessage() :
-            (($e->errorInfo[1] ?? null) === 1062 ? 'Já existe um registro com esse identificador (CPF ou e-mail).' : 'Não foi possível salvar o registro.');
+        $erro = $e instanceof InvalidArgumentException ? $e->getMessage() : (($e->errorInfo[1] ?? null) === 1062 ? 'Já existe um registro com esse identificador (CPF ou e-mail).' : 'Não foi possível salvar o registro.');
         $registro = array_intersect_key($_POST, $campos);
     }
 }

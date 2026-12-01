@@ -15,16 +15,33 @@ require __DIR__ . '/../includes/painel.php';
 <section class="dashboard-panel instructor-panel">
     <h1><?= escapar($aluno['nome']) ?></h1>
     <dl class="quick-actions">
-        <div><dt>Situação da conta</dt><dd><?= escapar(ucfirst($aluno['status'])) ?></dd></div>
-        <div><dt>E-mail</dt><dd><?= escapar($aluno['email']) ?></dd></div>
-        <div><dt>Telefone</dt><dd><?= escapar($aluno['telefone'] ?? 'Não informado') ?></dd></div>
-        <div><dt>Data de nascimento</dt><dd><?= $aluno['data_nascimento'] ? (new DateTimeImmutable($aluno['data_nascimento']))->format('d/m/Y') : 'Não informada' ?></dd></div>
-        <div><dt>Vínculo desde</dt><dd><?= (new DateTimeImmutable($aluno['vinculado_em']))->format('d/m/Y') ?></dd></div>
+        <div>
+            <dt>Situação da conta</dt>
+            <dd><?= escapar(ucfirst($aluno['status'])) ?></dd>
+        </div>
+        <div>
+            <dt>E-mail</dt>
+            <dd><?= escapar($aluno['email']) ?></dd>
+        </div>
+        <div>
+            <dt>Telefone</dt>
+            <dd><?= escapar($aluno['telefone'] ?? 'Não informado') ?></dd>
+        </div>
+        <div>
+            <dt>Data de nascimento</dt>
+            <dd><?= $aluno['data_nascimento'] ? (new DateTimeImmutable($aluno['data_nascimento']))->format('d/m/Y') : 'Não informada' ?></dd>
+        </div>
+        <div>
+            <dt>Vínculo desde</dt>
+            <dd><?= (new DateTimeImmutable($aluno['vinculado_em']))->format('d/m/Y') ?></dd>
+        </div>
     </dl>
     <div class="form-actions">
         <a class="form-cancel-button" href="alunos.php">Voltar aos alunos</a>
-        <?php if (!$compartilhado): ?><a class="form-submit-button" href="alunos.php?acao=editar&amp;id=<?= $id ?>">Editar dados</a><?php endif; ?>
-        <a class="form-cancel-button" href="alunos.php?acao=desvincular&amp;id=<?= $id ?>">Desvincular aluno</a>
+
+        <a class="form-cancel-button" href="alunos.php?acao=desvincular&amp;id=<?= $id ?>">
+            Desvincular aluno
+        </a>
     </div>
     <?php if ($compartilhado): ?><p>A edição de alunos compartilhados é feita pela administração ou pelo próprio aluno.</p><?php endif; ?>
 </section>

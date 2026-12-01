@@ -6,191 +6,10 @@
     font-family: 'DM Sans', sans-serif;
 }
 
-
 .instructor-area .admin-sidebar {
-    background: linear-gradient(180deg, var(--sidebar) 0%, #0A0F18 100%);
     overflow-y: auto;
-}
+    padding: 27px 16px 18px;
 
-.instructor-area .nav-item {
-    position: relative;
-}
-
-.instructor-area .nav-item.active::before {
-    content: "";
-    position: absolute;
-    left: -18px;
-    top: 10px;
-    bottom: 10px;
-    width: 3px;
-    border-radius: 0 3px 3px 0;
-    background: var(--volt);
-    box-shadow: 0 0 12px rgba(204, 255, 0, .45);
-}
-
-.instructor-area .sidebar-bottom .form-cancel-button {
-    width: 100%;
-    min-height: 45px;
-    justify-content: flex-start;
-    padding: 0 13px;
-    font-size: 12px;
-}
-
-.instructor-area .sidebar-bottom .form-cancel-button:hover {
-    color: #ff6262;
-    border-color: rgba(255, 98, 98, .35);
-    background: rgba(255, 77, 77, .08);
-}
-
-
-.instructor-area .topbar-left strong {
-    font-family: 'Outfit', sans-serif;
-    font-size: 14px;
-}
-
-
-.instructor-area .painel-menu-mobile summary {
-    width: 100%;
-    justify-content: space-between;
-    list-style: none;
-    user-select: none;
-}
-
-.instructor-area .painel-menu-mobile summary::-webkit-details-marker {
-    display: none;
-}
-
-.instructor-area .painel-menu-mobile summary::after {
-    content: "▾";
-    font-size: 14px;
-    transition: transform .2s ease;
-}
-
-.instructor-area .painel-menu-mobile[open] summary::after {
-    transform: rotate(180deg);
-}
-
-.instructor-area .painel-menu-mobile .nav-item {
-    min-height: 48px;
-}
-
-.instructor-area .painel-menu-mobile form .form-cancel-button {
-    width: 100%;
-    min-height: 48px;
-}
-
-
-.instructor-hero-actions,
-.instructor-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.instructor-hero-actions {
-    margin-top: 18px;
-}
-
-.instructor-dashboard .welcome-content,
-.instructor-dashboard .quick-info,
-.instructor-panel {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.instructor-dashboard .dashboard-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.instructor-dashboard .panel-heading {
-    align-items: baseline;
-    gap: 12px;
-}
-
-.instructor-panel-link,
-.instructor-dashboard-note a {
-    color: var(--volt);
-    font-size: 12px;
-    flex-shrink: 0;
-}
-
-.instructor-panel-link:hover,
-.instructor-dashboard-note a:hover {
-    text-decoration: underline;
-}
-
-.instructor-dashboard-note,
-.instructor-panel,
-.instructor-area .form-page-title {
-    margin-bottom: 18px;
-}
-
-.instructor-dashboard-note {
-    padding: 13px 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--orange);
-    border-radius: 10px;
-}
-
-.instructor-dashboard .dashboard-panel .instructor-empty {
-    padding: 32px 16px;
-}
-
-.instructor-panel .quick-actions {
-    gap: 10px;
-}
-
-
-.instructor-area :focus-visible,
-.instructor-area .instructor-search:focus-within {
-    outline: 2px solid var(--volt);
-    outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .instructor-area *,
-    .instructor-area *::before,
-    .instructor-area *::after {
-        transition: none !important;
-        animation: none !important;
-    }
-}
-
-
-@media (max-width: 1100px) {
-    .instructor-dashboard .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 650px) {
-    .instructor-area .admin-sidebar {
-        display: none;
-    }
-
-    .instructor-dashboard .welcome-decoration {
-        display: none;
-    }
-
-    .instructor-row-actions .form-cancel-button {
-        width: auto;
-    }
-}
-
-@media (max-width: 480px) {
-    .instructor-hero-actions {
-        flex-direction: column;
-    }
-
-    .instructor-hero-actions .form-submit-button,
-    .instructor-hero-actions .form-cancel-button {
-        width: 100%;
-    }
-}
-
-
-.instructor-area .admin-sidebar {
     background:
         radial-gradient(
             circle at 0% 0%,
@@ -198,8 +17,8 @@
             transparent 35%
         ),
         var(--sidebar);
+
     border-right: 1px solid var(--border);
-    padding: 27px 16px 18px;
 }
 
 .instructor-area .admin-brand {
@@ -225,10 +44,16 @@
     min-height: 47px;
     padding: 0 13px;
     gap: 13px;
+
     border-radius: 9px;
     color: #9BA9BC;
+
     font-size: 12px;
-    transition: background .2s ease, color .2s ease, border-color .2s ease;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
 }
 
 .instructor-area .nav-item:hover {
@@ -239,22 +64,40 @@
 
 .instructor-area .nav-item.active {
     color: var(--volt);
+
     background: linear-gradient(
         100deg,
         rgba(204, 255, 0, .13),
         rgba(204, 255, 0, .035)
     );
+
     border-color: rgba(204, 255, 0, .16);
+}
+
+.instructor-area .nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+
+    border-radius: 0 3px 3px 0;
+    background: var(--volt);
+    box-shadow: 0 0 12px rgba(204, 255, 0, .45);
 }
 
 .instructor-area .nav-icon {
     width: 23px;
     height: 23px;
+
     display: grid;
     place-items: center;
     flex-shrink: 0;
+
     color: #8492A6;
     font-size: 18px;
+
     transition: color .2s ease;
 }
 
@@ -263,93 +106,1295 @@
     color: var(--volt);
 }
 
-.instructor-area .nav-label {
-    flex: 1;
-}
-
-.instructor-area .nav-active-indicator {
-    width: 5px;
-    height: 5px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--volt);
-    box-shadow: 0 0 9px rgba(204, 255, 0, .65);
-}
-
-.instructor-area .nav-site-link {
-    margin-top: 12px;
-    border-top: 1px solid var(--border);
-    border-radius: 0 0 9px 9px;
-    padding-top: 8px;
-}
-
 .instructor-area .sidebar-bottom {
     padding-top: 16px;
 }
 
-.instructor-area .sidebar-bottom-label {
-    padding: 0 10px 10px;
-    color: #64748B;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.instructor-area .sidebar-logout {
+.instructor-area .sidebar-bottom .form-cancel-button {
     width: 100%;
+    min-height: 45px;
     justify-content: flex-start;
-    gap: 12px;
-    min-height: 43px;
     padding: 0 13px;
-    color: #A5B1C1;
-    background: rgba(255, 255, 255, .025);
-    border-color: var(--border);
-    font-size: 11px;
+
+    font-size: 12px;
 }
 
-.instructor-area .sidebar-logout span {
-    font-size: 17px;
-}
-
-.instructor-area .sidebar-logout:hover {
+.instructor-area .sidebar-bottom .form-cancel-button:hover {
     color: #FF737D;
-    background: rgba(255, 92, 104, .07);
-    border-color: rgba(255, 92, 104, .2);
+    border-color: rgba(255, 98, 98, .35);
+    background: rgba(255, 77, 77, .08);
 }
 
-.instructor-area .sidebar-version {
-    padding-top: 15px;
-    font-size: 9px;
-    letter-spacing: 1.4px;
+.instructor-area .topbar-left strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
 }
 
-.instructor-area .sidebar-version span {
+.instructor-dashboard {
+    width: 100%;
+}
+
+.instructor-dashboard .welcome-content,
+.instructor-dashboard .quick-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.instructor-hero-actions,
+.instructor-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.instructor-hero-actions {
+    margin-top: 20px;
+}
+
+.instructor-hero-actions .form-submit-button,
+.instructor-hero-actions .form-cancel-button {
+    min-height: 43px;
+}
+
+
+.instructor-dashboard .stat-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+}
+
+.instructor-dashboard .stat-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(204, 255, 0, .25);
+    background: var(--surface-hover);
+}
+
+.instructor-dashboard .stat-number {
+    font-family: 'Outfit', sans-serif;
+}
+
+.instructor-dashboard .stat-description {
+    line-height: 1.5;
+}
+
+.instructor-dashboard-note {
+    padding: 14px 17px;
+    margin-bottom: 20px;
+
+    background: rgba(255, 180, 84, .045);
+    border: 1px solid rgba(255, 180, 84, .15);
+    border-left: 3px solid var(--orange);
+    border-radius: 10px;
+
+    color: #D5DCE6;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.instructor-dashboard-note a {
+    color: var(--orange);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.instructor-dashboard-note a:hover {
+    text-decoration: underline;
+}
+
+
+.instructor-dashboard .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.instructor-dashboard .dashboard-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.instructor-dashboard .panel-heading {
+    align-items: baseline;
+    gap: 12px;
+}
+
+.instructor-panel-link {
+    flex-shrink: 0;
     color: var(--volt);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-.instructor-area .admin-sidebar a:focus-visible,
-.instructor-area .sidebar-logout:focus-visible {
+.instructor-panel-link:hover {
+    text-decoration: underline;
+}
+
+.instructor-dashboard .quick-action {
+    transition:
+        background .2s ease,
+        border-color .2s ease;
+}
+
+.instructor-dashboard .quick-action:hover {
+    background: rgba(255, 255, 255, .035);
+}
+
+.instructor-dashboard .quick-info strong {
+    color: var(--white);
+}
+
+.instructor-dashboard .quick-info small {
+    color: var(--muted);
+}
+
+.instructor-dashboard .instructor-empty {
+    padding: 35px 18px;
+    text-align: center;
+}
+
+.instructor-area .form-page-title {
+    margin-bottom: 18px;
+}
+
+.instructor-area .instructor-search:focus-within {
+    border-color: var(--volt);
+}
+
+.instructor-area :focus-visible {
     outline: 2px solid var(--volt);
     outline-offset: 3px;
 }
 
+.instructor-area .admin-sidebar a:focus-visible,
+.instructor-area .sidebar-bottom button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
 
-@media (max-width: 650px) {
-    .instructor-area .painel-menu-mobile {
-        padding: 13px 16px;
-        background: var(--sidebar);
-    }
 
-    .instructor-area .painel-menu-mobile summary {
-        width: 100%;
-        cursor: pointer;
+@media (prefers-reduced-motion: reduce) {
+    .instructor-area *,
+    .instructor-area *::before,
+    .instructor-area *::after {
+        transition: none !important;
+        animation: none !important;
     }
+}
 
-    .instructor-area .painel-menu-mobile .sidebar-nav {
-        padding: 10px 0 4px;
-    }
+.instructor-area .form-page-title {
+    margin: 0 0 28px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
 
-    .instructor-area .painel-menu-mobile .nav-item {
-        min-height: 43px;
-    }
+.instructor-area .instructors-heading {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.instructor-area .instructor-create-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--volt);
+    border-radius: 9px;
+    background: var(--volt);
+    color: #080C13;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.instructor-area .instructor-create-button:hover {
+    background: #ddff45;
+    transform: translateY(-2px);
+}
+
+
+.instructor-area .instructor-toolbar {
+    margin-bottom: 20px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.instructor-area .instructor-filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.instructor-area .instructor-search {
+    flex: 1 1 260px;
+}
+
+.instructor-area .instructor-search input,
+.instructor-area .instructor-filter-form select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: #0B1220;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.instructor-area .instructor-filter-form select {
+    width: auto;
+    min-width: 190px;
+    cursor: pointer;
+}
+
+.instructor-area .instructor-search input::placeholder {
+    color: #7E8A9C;
+}
+
+.instructor-area .instructor-search input:focus,
+.instructor-area .instructor-filter-form select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgb(0 229 255 / 10%);
+}
+
+.instructor-area .instructor-filter-button,
+.instructor-area .instructor-clear-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-area .instructor-filter-button {
+    border: 1px solid var(--cyan);
+    background: var(--cyan);
+    color: #071018;
+}
+
+.instructor-area .instructor-filter-button:hover {
+    background: #66f0ff;
+}
+
+.instructor-area .instructor-clear-button {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: #AAB6C7;
+}
+
+.instructor-area .instructor-clear-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.instructor-area .instructor-table-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.instructor-area .instructor-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.instructor-area .instructor-table-heading h2 {
+    margin: 0;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.instructor-area .instructor-table-heading p,
+.instructor-area .instructor-table-heading > span {
+    margin: 0;
+    color: #8D9AAF;
+    font-size: 12px;
+}
+
+
+.instructor-area .instructor-table-wrapper {
+    overflow-x: auto;
+    outline: none;
+}
+
+.instructor-area .instructor-table-wrapper:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--cyan);
+}
+
+.instructor-area .instructor-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.instructor-area .instructor-table thead {
+    background: #0D1624;
+}
+
+.instructor-area .instructor-table th {
+    padding: 14px 18px;
+    color: #8998AC;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.instructor-area .instructor-table td {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    color: #C5CEDB;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.instructor-area .instructor-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.instructor-area .instructor-table tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+.instructor-area .instructor-table tbody th[scope="row"] {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.instructor-area .instructor-table tbody th[scope="row"] a {
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.instructor-area .instructor-table tbody th[scope="row"] a:hover {
+    color: var(--volt);
+}
+
+.instructor-area .instructor-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 170px;
+}
+
+.instructor-area .instructor-contact span {
+    color: #C5CEDB;
+    font-size: 12px;
+}
+
+.instructor-area .instructor-contact small {
+    color: #8190A5;
+    font-size: 11px;
+}
+
+.instructor-area .instructor-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.instructor-area .instructor-status.ativo {
+    border-color: rgb(204 255 0 / 20%);
+    background: rgb(204 255 0 / 9%);
+    color: var(--volt);
+}
+
+.instructor-area .instructor-status.inativo {
+    border-color: rgb(255 180 84 / 20%);
+    background: rgb(255 180 84 / 9%);
+    color: var(--orange);
+}
+
+.instructor-area .instructor-row-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.instructor-area .instructor-row-actions .form-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #111C2B;
+    color: #B8C5D6;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.instructor-area .instructor-row-actions .form-cancel-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.instructor-area .instructor-empty {
+    margin: 0;
+    padding: 42px 20px;
+    color: #8D9AAF;
+    font-size: 13px;
+    text-align: center;
+}
+
+.instructor-area nav.instructor-table-heading {
+    justify-content: center;
+    gap: 20px;
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+}
+
+.instructor-area nav.instructor-table-heading .form-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #111C2B;
+    color: #C5CEDB;
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.instructor-area nav.instructor-table-heading .form-cancel-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+
+.instructor-area .instructor-create-button:focus-visible,
+.instructor-area .instructor-filter-button:focus-visible,
+.instructor-area .instructor-clear-button:focus-visible,
+.instructor-area .instructor-row-actions a:focus-visible,
+.instructor-area nav.instructor-table-heading a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.instructor-area .dashboard-content:has(.form-page-title) {
+    width: 100%;
+    max-width: 1500px;
+    min-height: calc(100vh - 76px);
+    margin: 0 auto;
+    padding: 34px 36px 48px;
+}
+
+.instructor-area .dashboard-content .form-page-title {
+    margin: 0 0 26px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.instructor-area .dashboard-content > .form-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    margin: 0 10px 20px 0;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: #C5CEDB;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.instructor-area .dashboard-content > .form-cancel-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.instructor-area .dashboard-content > .instructor-create-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    margin-bottom: 22px;
+    padding: 0 17px;
+    border: 1px solid var(--volt);
+    border-radius: 8px;
+    background: var(--volt);
+    color: #080C13;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.instructor-area .dashboard-content > .instructor-create-button:hover {
+    background: #ddff45;
+    transform: translateY(-2px);
+}
+
+.instructor-area .dashboard-content > .dashboard-panel.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 0;
+    padding: 8px 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.instructor-area .dashboard-content .quick-actions .quick-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 66px;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: #DCE5F0;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.instructor-area .dashboard-content .quick-actions .quick-action:last-child {
+    border-bottom: 0;
+}
+
+.instructor-area .dashboard-content .quick-actions .quick-action:hover {
+    background: var(--surface-hover);
+    color: var(--volt);
+}
+.instructor-area .dashboard-content .quick-actions > p {
+    margin: 0;
+    padding: 30px 14px;
+    color: #8D9AAF;
+    font-size: 13px;
+    text-align: center;
+}
+
+.instructor-area .dashboard-content > .instructor-create-button:focus-visible,
+.instructor-area .dashboard-content > .form-cancel-button:focus-visible,
+.instructor-area .dashboard-content .quick-actions .quick-action:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+
+.instructor-area .dashboard-content:has(> .dashboard-panel.quick-actions) {
+    padding-top: 34px;
+}
+.instructor-area .dashboard-content:has(> .dashboard-panel.quick-actions) > .form-page-title {
+    margin-bottom: 24px;
+    font-size: 32px;
+    letter-spacing: -0.8px;
+}
+
+.instructor-area .admin-main .dashboard-content > a.instructor-create-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0 0 24px;
+    padding: 0 20px;
+    border: 1px solid var(--volt);
+    border-radius: 9px;
+    background: var(--volt);
+    color: #080C13;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 18px rgb(204 255 0 / 10%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.instructor-area .admin-main .dashboard-content > a.instructor-create-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(204 255 0 / 18%);
+}
+
+.instructor-area .admin-main .dashboard-content > .dashboard-panel.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 8px 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #111A28, #0D1521);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 12%);
+}
+
+.instructor-area .admin-main .dashboard-content > .dashboard-panel.quick-actions > .quick-action {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    padding: 18px 42px 18px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    color: #E6EDF7;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: background 0.2s ease, padding 0.2s ease;
+}
+
+.instructor-area .admin-main .dashboard-content > .dashboard-panel.quick-actions > .quick-action:last-child {
+    border-bottom: 0;
+}
+
+.instructor-area .admin-main .dashboard-content > .dashboard-panel.quick-actions > .quick-action::after {
+    content: "→";
+    position: absolute;
+    right: 12px;
+    color: var(--cyan);
+    font-size: 19px;
+    opacity: 0.7;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.instructor-area .admin-main .dashboard-content > .dashboard-panel.quick-actions > .quick-action:hover {
+    padding-left: 18px;
+    background: rgb(0 229 255 / 4%);
+    color: var(--white);
+}
+
+.instructor-area .admin-main .dashboard-content > .dashboard-panel.quick-actions > .quick-action:hover::after {
+    transform: translateX(4px);
+    opacity: 1;
+}
+
+.instructor-area .admin-main .dashboard-content > .dashboard-panel.quick-actions > p {
+    margin: 0;
+    padding: 42px 20px;
+    color: #9AA9BC;
+    font-size: 13px;
+    text-align: center;
+}
+
+.instructor-area .admin-main .dashboard-content > a.instructor-create-button:focus-visible,
+.instructor-area .admin-main .dashboard-content > .dashboard-panel.quick-actions > .quick-action:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+
+.instructor-area .admin-main .dashboard-content:has(.admin-form-card) {
+    width: 100%;
+}
+
+.instructor-area .dashboard-content .admin-form-card {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #111A28, #0D1521);
+    box-shadow: 0 12px 35px rgb(0 0 0 / 14%);
+}
+
+.instructor-area .admin-form-header {
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.instructor-area .admin-form-eyebrow {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: var(--volt);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.instructor-area .admin-form-header h1 {
+    margin: 0 0 8px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.instructor-area .admin-form-header p {
+    margin: 0;
+    color: #8D9AAF;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.instructor-area .admin-form-context {
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    border: 1px solid rgb(0 229 255 / 18%);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+    background: rgb(0 229 255 / 5%);
+    color: #B9C9D9;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.instructor-area .admin-create-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.instructor-area .admin-create-form > div {
+    min-width: 0;
+}
+
+.instructor-area .admin-create-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #C8D3E1;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.instructor-area .admin-create-form input,
+.instructor-area .admin-create-form select,
+.instructor-area .admin-create-form textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: #0A1220;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.instructor-area .admin-create-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.instructor-area .admin-create-form input:focus,
+.instructor-area .admin-create-form select:focus,
+.instructor-area .admin-create-form textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgb(0 229 255 / 10%);
+}
+
+.instructor-area .admin-create-form input::placeholder,
+.instructor-area .admin-create-form textarea::placeholder {
+    color: #718096;
+}
+
+.instructor-area .admin-create-form select option {
+    background: #111A28;
+    color: var(--white);
+}
+
+.instructor-area .admin-form-card .form-error-message {
+    margin-bottom: 20px;
+    padding: 13px 15px;
+    border: 1px solid rgb(255 115 125 / 25%);
+    border-radius: 8px;
+    background: rgb(255 115 125 / 8%);
+    color: #FF8B94;
+    font-size: 12px;
+}
+
+.instructor-area .admin-create-form .form-actions {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.instructor-area .admin-create-form .form-cancel-button,
+.instructor-area .admin-create-form .form-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-area .admin-create-form .form-cancel-button {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: #B8C5D6;
+}
+
+.instructor-area .admin-create-form .form-cancel-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.instructor-area .admin-create-form .form-submit-button {
+    border: 1px solid var(--volt);
+    background: var(--volt);
+    color: #080C13;
+}
+
+.instructor-area .admin-create-form .form-submit-button:hover {
+    background: #DDFF45;
+    transform: translateY(-2px);
+}
+
+.instructor-area .admin-create-form button:focus-visible,
+.instructor-area .admin-create-form a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #111A28, #0D1521);
+    box-shadow: 0 12px 35px rgb(0 0 0 / 14%);
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > h2 {
+    margin: 0 0 18px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > p {
+    margin: 0 0 13px;
+    color: #AAB8CA;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > p:nth-of-type(2) {
+    display: inline-flex;
+    align-items: center;
+    margin: 5px 0 20px;
+    padding: 7px 12px;
+    border: 1px solid rgb(204 255 0 / 20%);
+    border-radius: 20px;
+    background: rgb(204 255 0 / 7%);
+    color: var(--volt);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > p:nth-of-type(3),
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > p:nth-of-type(4) {
+    padding: 15px 17px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #0A1220;
+    color: #C5CEDB;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > h3 {
+    margin: 32px 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: exercicio;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li {
+    position: relative;
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #0A1220;
+    counter-increment: exercicio;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li:hover {
+    border-color: rgb(0 229 255 / 35%);
+    transform: translateY(-2px);
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li::before {
+    content: counter(exercicio, decimal-leading-zero);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+    border: 1px solid rgb(204 255 0 / 25%);
+    border-radius: 9px;
+    background: rgb(204 255 0 / 8%);
+    color: var(--volt);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li > strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li > p {
+    margin: 9px 0;
+    color: #9EADBF;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li > p:nth-of-type(1) {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li > img {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: 155px;
+    margin: 17px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #111A28;
+    object-fit: cover;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li > a.form-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 35px;
+    margin-top: 12px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #111A28;
+    color: #C5CEDB;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li > a.form-cancel-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol:empty {
+    display: none;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > .form-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > .form-actions .form-cancel-button {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: #C5CEDB;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > .form-actions .form-cancel-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > .form-actions .form-submit-button {
+    border: 1px solid var(--volt);
+    background: var(--volt);
+    color: #080C13;
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > .form-actions .form-submit-button:hover {
+    background: #DDFF45;
+    transform: translateY(-2px);
+}
+
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > .form-actions a:focus-visible,
+.instructor-area .dashboard-content > .dashboard-panel:has(ol) > ol > li > a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.instructor-area .instructor-panel {
+    margin-bottom: 24px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #111A28, #0D1521);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+}
+
+.instructor-area .instructor-panel > h1 {
+    margin: 0 0 25px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.instructor-area .instructor-panel > h2 {
+    margin: 0 0 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.instructor-area .instructor-panel > .quick-actions:has(dt) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+}
+
+.instructor-area .instructor-panel > .quick-actions:has(dt) > div {
+    min-width: 0;
+    padding: 17px 19px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0A1220;
+}
+
+.instructor-area .instructor-panel > .quick-actions dt {
+    margin-bottom: 8px;
+    color: #8292A8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.instructor-area .instructor-panel > .quick-actions dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #E5ECF5;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.instructor-area .instructor-panel > .quick-actions > div:first-child dd {
+    color: var(--volt);
+}
+
+.instructor-area .instructor-panel > .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.instructor-area .instructor-panel > .form-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.instructor-area .instructor-panel > .form-actions .form-cancel-button {
+    border: 1px solid var(--border);
+    background: #111A28;
+    color: #C5CEDB;
+}
+
+.instructor-area .instructor-panel > .form-actions .form-cancel-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.instructor-area .instructor-panel > .form-actions .form-submit-button {
+    border: 1px solid var(--volt);
+    background: var(--volt);
+    color: #080C13;
+}
+
+.instructor-area .instructor-panel > .form-actions .form-submit-button:hover {
+    background: #DDFF45;
+    transform: translateY(-2px);
+}
+
+.instructor-area .instructor-panel > p {
+    margin: 18px 0 0;
+    color: #9EADBF;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.instructor-area .instructor-panel > .quick-actions:not(:has(dt)) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.instructor-area .instructor-panel > .quick-actions article {
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0A1220;
+}
+
+.instructor-area .instructor-panel > .quick-actions article h3 {
+    margin: 0 0 10px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+}
+
+.instructor-area .instructor-panel > .quick-actions article p {
+    margin: 8px 0;
+    color: #9EADBF;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.instructor-area .instructor-panel > .quick-actions > .quick-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 19px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #0A1220;
+    color: #DCE5F0;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.instructor-area .instructor-panel > .quick-actions > .quick-action:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateX(3px);
+}
+
+.instructor-area .instructor-panel .form-actions a:focus-visible,
+.instructor-area .instructor-panel .quick-action:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
 }

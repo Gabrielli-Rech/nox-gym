@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/../inicio.php';
@@ -13,6 +14,7 @@ $erro = '';
 $nome = '';
 $email = '';
 $status = 'ativo';
+$novasImagens = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verificarCsrf();
@@ -35,7 +37,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (strlen($email) > 150) {
         $erro = 'O e-mail deve ter no máximo 150 caracteres.';
 
-    } elseif ((strlen($senha) < 8 || strlen($senha) > 72 || str_contains($senha, "\0"))) {
+    } elseif (
+        strlen($senha) < 8 ||
+        strlen($senha) > 72 ||
+        str_contains($senha, "\0")
+    ) {
         $erro = 'A senha deve possuir pelo menos 8 caracteres.';
 
     } elseif ($senha !== $confirmarSenha) {
@@ -45,9 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erro = 'Selecione um status válido.';
 
     } else {
-
         try {
-
             $consulta = $pdo->prepare(
                 "SELECT id FROM administradores WHERE email = ? LIMIT 1"
             );
@@ -55,29 +59,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $consulta->execute([$email]);
 
             if ($consulta->fetch()) {
-
                 $erro = 'Este e-mail já está cadastrado.';
 
             } else {
+                $camposFoto = [
+                    'foto' => ['Foto de perfil', 'imagem', false, 255]
+                ];
+
+                $dadosFoto = ['foto' => null];
+
+                $dadosFoto = receberImagens(
+                    $camposFoto,
+                    $dadosFoto,
+                    $novasImagens
+                );
 
                 $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
+                $pdo->beginTransaction();
+
                 $sql = $pdo->prepare(
                     "INSERT INTO administradores
-                    (nome, email, senha, status, criado_em, atualizado_em)
-                    VALUES (?, ?, ?, ?, NOW(), NOW())"
+                    (nome, email, senha, foto, status, criado_em, atualizado_em)
+                    VALUES (?, ?, ?, ?, ?, NOW(), NOW())"
                 );
-
-                $pdo->beginTransaction();
 
                 $sql->execute([
                     $nome,
                     $email,
                     $senhaHash,
+                    $dadosFoto['foto'],
                     $status
                 ]);
 
-                logAdmin($pdo, 'administrador_criado', (int) $pdo->lastInsertId());
+                logAdmin(
+                    $pdo,
+                    'administrador_criado',
+                    (int) $pdo->lastInsertId()
+                );
 
                 $pdo->commit();
 
@@ -85,11 +104,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-        } catch (PDOException $e) {
-
+        } catch (InvalidArgumentException $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
+            limparImagensNaoSalvas($novasImagens);
+            $novasImagens = [];
+
+            $erro = $e->getMessage();
+
+        } catch (PDOException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            limparImagensNaoSalvas($novasImagens);
+            $novasImagens = [];
 
             error_log('NOX GYM: falha em operação administrativa.');
             $erro = 'Não foi possível cadastrar o administrador.';
@@ -124,7 +155,6 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
 
 <div class="admin-layout">
 
-    <!-- SIDEBAR -->
     <aside class="admin-sidebar">
 
         <a href="../dashboard.php" class="admin-brand">
@@ -208,7 +238,6 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
 
     </aside>
 
-    <!-- MAIN -->
     <main class="admin-main">
 
         <header class="admin-topbar">
@@ -241,11 +270,8 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
 
         </header>
 
-        <?php require __DIR__ . '/../../includes/menu_painel_mobile.php'; ?>
-
         <div class="dashboard-content">
 
-            <!-- PAGE HEADER -->
             <section class="management-header">
 
                 <div>
@@ -264,7 +290,6 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
 
             </section>
 
-            <!-- FORM -->
             <section class="admin-form-layout">
 
                 <div class="admin-form-card">
@@ -282,13 +307,17 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
                     </div>
 
                     <?php if ($erro !== ''): ?>
-                        <div class="form-error-message">
+                        <div class="form-error-message" role="alert">
                             <span>!</span>
                             <?= escapar($erro) ?>
                         </div>
                     <?php endif; ?>
 
-                    <form method="POST" class="admin-create-form">
+                    <form
+                        method="POST"
+                        enctype="multipart/form-data"
+                        class="admin-create-form"
+                    >
 
                         <?php campoCsrf(); ?>
 
@@ -321,6 +350,25 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
                                 value="<?= escapar($email) ?>"
                                 required
                             >
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="foto_arquivo">Foto de perfil</label>
+
+                            <input
+                                type="file"
+                                id="foto_arquivo"
+                                name="foto_arquivo"
+                                accept="image/jpeg,image/png,image/gif,image/webp"
+                                aria-describedby="ajuda-foto"
+                            >
+
+                            <small id="ajuda-foto">
+                                Opcional. Formatos: JPG, PNG, GIF ou WebP.
+                                Tamanho máximo: 2 MB.
+                            </small>
 
                         </div>
 
@@ -408,7 +456,6 @@ $primeiroNome = explode(' ', trim($nomeAdmin))[0];
 
                 </div>
 
-                <!-- SIDE INFORMATION -->
                 <aside class="admin-form-info">
 
                     <div class="form-info-decoration">N</div>

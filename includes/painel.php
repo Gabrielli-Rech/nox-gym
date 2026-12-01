@@ -1,11 +1,9 @@
-
 <?php
 
 require __DIR__ . '/menu_painel.php';
 
 $area = $areaInstrutor ? 'Instrutor' : 'Administração';
 
-// Contador de mensagens ainda não visualizadas.
 $totalMensagensNovas = 0;
 
 if (!$areaInstrutor) {
@@ -14,7 +12,6 @@ if (!$areaInstrutor) {
             $pdo,
             "SELECT COUNT(*) FROM mensagens_contato WHERE status = 'nova'"
         )->fetchColumn();
-
     } catch (PDOException $e) {
         error_log('NOX GYM: falha ao consultar notificações.');
     }
@@ -45,13 +42,14 @@ if (!$areaInstrutor) {
 
 </head>
 
-<body<?= $areaInstrutor ? ' class="instructor-area"' : '' ?>>
+<body class="<?= $areaInstrutor ? 'instructor-area' : 'admin-area' ?>">
 
     <div class="admin-layout">
 
+
         <aside class="admin-sidebar">
 
-            <a class="admin-brand" href="<?= $prefixo . array_key_first($rotas) ?>">
+            <a class="admin-brand" href="<?= escapar($prefixo . array_key_first($rotas)) ?>">
 
                 <div class="brand-symbol" aria-hidden="true">N</div>
 
@@ -62,63 +60,72 @@ if (!$areaInstrutor) {
 
             </a>
 
-            <div class="sidebar-section-label">
-                MENU PRINCIPAL
-            </div>
+            <?php foreach ($gruposMenu as $nomeGrupo => $itensGrupo): ?>
 
-            <nav class="sidebar-nav" aria-label="Menu principal">
+                <div class="sidebar-section-label">
+                    <?= escapar($nomeGrupo) ?>
+                </div>
 
-                <?php foreach ($rotas as $rota => $nomeRota): ?>
+                <nav class="sidebar-nav" aria-label="<?= escapar($nomeGrupo) ?>">
 
-                    <?php
-                    $rotaAtiva = $areaInstrutor
-                        ? $nomeRota === ($menu ?? $titulo)
-                        : basename($_SERVER['PHP_SELF']) === basename($rota)
-                            && str_contains(
-                                str_replace('\\', '/', $_SERVER['PHP_SELF']),
-                                str_replace('\\', '/', dirname($rota))
+                    <?php foreach ($itensGrupo as $rota => $dadosRota): ?>
+
+                        <?php
+                        $nomeRota = $dadosRota['nome'];
+                        $iconeRota = $dadosRota['icone'];
+
+                        if ($areaInstrutor) {
+                            $rotaAtiva = $nomeRota === ($menu ?? $titulo);
+                        } else {
+                            $caminhoAtual = str_replace(
+                                '\\',
+                                '/',
+                                $_SERVER['PHP_SELF']
                             );
 
-                    if ($rota === 'dashboard.php' && !$areaInstrutor) {
-                        $rotaAtiva = basename($_SERVER['PHP_SELF']) === 'dashboard.php';
-                    }
-                    ?>
+                            $diretorioRota = dirname($rota);
 
-                    <a
-                        class="nav-item <?= $rotaAtiva ? 'active' : '' ?>"
-                        href="<?= escapar($prefixo . $rota) ?>"
-                        <?= $rotaAtiva ? 'aria-current="page"' : '' ?>
-                    >
+                            $rotaAtiva = $rota === 'dashboard.php'
+                                ? basename($caminhoAtual) === 'dashboard.php'
+                                : str_contains(
+                                    $caminhoAtual,
+                                    '/' . $diretorioRota . '/'
+                                );
+                        }
+                        ?>
 
-                        <span class="nav-icon" aria-hidden="true">•</span>
+                        <a
+                            class="nav-item <?= $rotaAtiva ? 'active' : '' ?>"
+                            href="<?= escapar($prefixo . $rota) ?>"
+                            <?= $rotaAtiva ? 'aria-current="page"' : '' ?>>
 
-                        <?= escapar($nomeRota) ?>
-
-                        <?php if (
-                            !$areaInstrutor &&
-                            $rota === 'mensagens/index.php' &&
-                            $totalMensagensNovas > 0
-                        ): ?>
-
-                            <span
-                                class="nav-count"
-                                aria-label="<?= $totalMensagensNovas ?> mensagens não lidas"
-                            >
-                                <?= $totalMensagensNovas > 99 ? '99+' : $totalMensagensNovas ?>
+                            <span class="nav-icon" aria-hidden="true">
+                                <?= escapar($iconeRota) ?>
                             </span>
 
-                        <?php endif; ?>
+                            <span><?= escapar($nomeRota) ?></span>
 
-                    </a>
+                            <?php if (
+                                !$areaInstrutor &&
+                                $rota === 'mensagens/index.php' &&
+                                $totalMensagensNovas > 0
+                            ): ?>
 
-                <?php endforeach; ?>
+                                <span
+                                    class="nav-count"
+                                    aria-label="<?= $totalMensagensNovas ?> mensagens novas">
+                                    <?= $totalMensagensNovas > 99 ? '99+' : $totalMensagensNovas ?>
+                                </span>
 
-                <a class="nav-item" href="<?= escapar($prefixo . '../index.php') ?>">
-                    <span class="nav-icon" aria-hidden="true">↗</span>
-                    Visualizar site
-                </a>
+                            <?php endif; ?>
 
-            </nav>
+                        </a>
+
+                    <?php endforeach; ?>
+
+                </nav>
+
+            <?php endforeach; ?>
 
             <div class="sidebar-bottom">
 
@@ -127,7 +134,8 @@ if (!$areaInstrutor) {
                     <?php campoCsrf(); ?>
 
                     <button class="form-cancel-button" type="submit">
-                        ↪ Sair do painel
+                        <span aria-hidden="true">↪</span>
+                        Sair do painel
                     </button>
 
                 </form>
@@ -135,6 +143,7 @@ if (!$areaInstrutor) {
             </div>
 
         </aside>
+
 
         <main class="admin-main">
 
