@@ -62,13 +62,13 @@ require_once __DIR__ . '/includes/header.php'; ?>
                     <p>Treinos estruturados para desenvolver força, resistência e consistência.</p>
                 </div>
             </article>
-            <article class="card"><?php imagemPublica('assets/img/Cardio.jpg', 'Área de cardio', 'assets/img/academ.jpg'); ?>
+            <article class="card"><?php imagemPublica('assets/img/card.jpg', 'Área de cardio', 'assets/img/academ.jpg'); ?>
                 <div class="card-body"><span class="card-tag">Condicionamento</span>
                     <h3>Cardio</h3>
                     <p>Melhore seu condicionamento e aumente sua capacidade física.</p>
                 </div>
             </article>
-            <article class="card"><?php imagemPublica('assets/img/Alimentacao.jpg', 'Alimentação saudável', 'assets/img/academ.jpg'); ?>
+            <article class="card"><?php imagemPublica('assets/img/academia.jpg', 'Alimentação saudável', 'assets/img/academia.jpg'); ?>
                 <div class="card-body"><span class="card-tag">Hábitos</span>
                     <h3>Vida ativa</h3>
                     <p>Performance também é construída fora da academia, todos os dias.</p>
